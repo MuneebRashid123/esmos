@@ -73,7 +73,7 @@ let TOK=null;try{TOK=JSON.parse(localStorage.getItem('dyn_tok'))}catch(e){}
 const setTok=t=>{if(t&&!t.expires_at)t.expires_at=Math.floor(Date.now()/1000)+(t.expires_in||3600);TOK=t;try{t?localStorage.setItem('dyn_tok',JSON.stringify(t)):localStorage.removeItem('dyn_tok')}catch(e){}};
 async function sbf(path,b,noauth){if(!noauth&&TOK&&TOK.expires_at&&TOK.expires_at*1000<Date.now()+60000&&TOK.refresh_token){try{setTok(await sbf('/auth/v1/token?grant_type=refresh_token',{refresh_token:TOK.refresh_token},true))}catch(e){setTok(null)}}
 const r=await fetch(SB.url+path,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',Authorization:'Bearer '+((!noauth&&TOK&&TOK.access_token)||SB.key)},body:JSON.stringify(b||{})});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&(j.message||j.msg||j.error_description||j.error))||'Request failed');return j}
-let BASE=null;const rpc=async(n,a)=>{const j=await sbf('/rest/v1/rpc/'+n,a);if(n=='school_load'&&j&&typeof j=='object'&&!Array.isArray(j)){BASE=j._v||null;delete j._v}return j},sbAuth=async(m,email,password)=>{const j=await sbf(m=='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password:String(password).length<8?String(password)+'~esmos-pad':password},true);if(!j||!j.access_token)throw new Error('Account created. Please confirm your email, then sign in.');setTok(j);return j};
+let BASE=null;const rpc=async(n,a)=>{const j=await sbf('/rest/v1/rpc/'+n,a);if(n=='school_load'&&j&&typeof j=='object'&&!Array.isArray(j)){BASE=j._v||null;delete j._v}return j},sbAuth=async(m,email,password)=>{const j=await sbf(m=='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password},true);if(!j||!j.access_token)throw new Error('Account created. Please confirm your email, then sign in.');setTok(j);return j};
 /* ===== ESMOS on Supabase: edge function, Auth logins, image buckets, backups ===== */
 const PNAME=(r,u)=>r=='parent'?String(u||'').replace(/\D/g,'').slice(-10):String(u||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30),PMAIL=(c,r,u)=>c+'.'+r+'.'+PNAME(r,u)+'@portal.esmos.app',PWK=(r,u)=>r+':'+PNAME(r,u),LGROLE={emp:'employee',par:'parent',stu:'student'};
 const lgKey=(k,o)=>PWK(LGROLE[k],k=='emp'?o.user:k=='par'?o.phone:o.adm),PWDONE={};
@@ -3091,26 +3091,4 @@ function enh(i){
 function scan(){try{document.querySelectorAll('input[type=password]:not([data-eye])').forEach(enh)}catch(e){}}
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;scan()})}).observe(document.body,{childList:true,subtree:true});
 scan();
-})();
-
-/* ===== v29: owner Schools page - status colours, tap-to-call, tidy filters ===== */
-(function(){
-const fix=p=>{try{const w=p&&p.querySelector&&p.querySelector('.pw.ow .scw');if(!w)return;
-w.querySelectorAll('.sl .sc').forEach(c=>{
-const nm=c.querySelector('.si b'),st=(c.querySelector('.sh>.tg,.sh>.bd')||{}).textContent||'';
-let k='active';if(nm&&nm.querySelector('.tg,.bd'))k='demo';else if(/overdue|expired/i.test(st))k='over';else if(/due/i.test(st))k='due';else if(/inactive/i.test(st))k='off';
-c.dataset.st=k;
-c.querySelectorAll('.sg small').forEach(s=>{const t=s.textContent,m=t.match(/(\d+)\s+days?\s+left/i);s.classList.remove('d-g','d-o','d-r');if(/overdue/i.test(t))s.classList.add('d-r');else if(m)s.classList.add(+m[1]<=7?'d-o':'d-g')});
-const st3=c.querySelector('.sg>div:last-child');if(st3&&!st3.dataset.v29){st3.dataset.v29=1;const sp=st3.querySelector('span'),bb=st3.querySelector('b');if(sp&&bb){const pr=bb.textContent.split('/');sp.textContent='Students';bb.textContent=(pr[0]||'').trim();st3.insertAdjacentHTML('beforeend','<small>'+((pr[1]||'0').trim())+' staff</small>')}}
-const sk=c.querySelector('.sk');if(sk&&!sk.dataset.v29){sk.dataset.v29=1;sk.innerHTML=sk.innerHTML.replace(/(\+?\d[\d\s-]{7,}\d)/,m=>'<a href="tel:'+m.replace(/[^\d+]/g,'')+'">'+m+'</a>')}
-});
-const bar=w.querySelector('.cfb');
-if(bar&&!bar.classList.contains('v29')){const kids=[...bar.children],lab=kids.find(e=>e.tagName=='SPAN'&&!e.classList.contains('cfi')&&!e.classList.contains('cfn')),cnt=bar.querySelector('.cfn');
-if(lab&&cnt){const q=kids.filter(e=>e.tagName=='BUTTON'&&e.dataset.k=='q'),ex=kids.filter(e=>e!==lab&&e!==cnt&&q.indexOf(e)<0);
-const h=document.createElement('div');h.className='cfh';h.append(lab,cnt);
-const r=document.createElement('div');r.className='cfr';q.forEach(e=>r.appendChild(e));
-const x=document.createElement('div');x.className='cfx';ex.forEach(e=>x.appendChild(e));
-bar.append(h,r,x);bar.classList.add('v29')}}
-}catch(e){}};
-const _O4=OWNR;OWNR=function(p){_O4(p);fix(p);setTimeout(()=>fix(p),350)};
 })();
