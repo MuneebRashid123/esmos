@@ -16,3 +16,17 @@ The owner account can only be created with the one-time setup code (stored hashe
 
 
 **Visible logins (v27)**: when the admin sets or generates a password, an encrypted copy is stored in `portal_credentials` (pgp_sym_encrypt, key in `app_secrets`; readable only by that school's admin through `cred_load`). Portal Logins shows username + password for every student, parent and teacher, sorted by class, with Class-wise sheet (print) and CSV export. Passwords set before v27 are hashed in Supabase Auth and cannot be recovered: use "Show hidden: new password for N" to give them a new visible one.
+
+
+## Speed + SEO build (v28)
+
+Deploy the files in this folder as they are (GitHub Pages / any static host). `style.css` and `script.js` here are minified.
+Readable sources are `style.src.css` and `script.src.js` (edit these, then rebuild with `assemble.py`, `capture.py`, `crit.py`, `cv.css`, `serve.js` in this same folder).
+
+- Landing page is pre-rendered inside `index.html` (with inline critical CSS), so the first screen appears immediately and Google can read it.
+- `script.js` and the full `style.css` load on the first tap / key press / scroll-wheel, on a hash change, or about 6 seconds after load. A first tap on a button is replayed automatically once the script is ready. Pages opened with a `#hash` or a signed-in session load everything immediately.
+- Added: meta description, canonical, Open Graph/Twitter tags, JSON-LD, `robots.txt`, `sitemap.xml`.
+- Logos are now real files (`logo.png`, `logo-white.png`) with width/height instead of base64 inside script.js. Hero images are re-compressed.
+- `_headers` sets long browser caching (works on Netlify / Cloudflare Pages; on GitHub Pages cache time is fixed by the host).
+- Accessibility fixes: button label, contrast on step badges, heading order, main landmark.
+- Owner dashboard (mobile): new search card with one-row filter chips, Export row, and school cards with accent bar, FEE / PAID UNTIL / STUDENTS-STAFF panel and compact action buttons.
