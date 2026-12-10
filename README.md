@@ -30,3 +30,8 @@ Readable sources are `style.src.css` and `script.src.js` (edit these, then rebui
 - `_headers` sets long browser caching (works on Netlify / Cloudflare Pages; on GitHub Pages cache time is fixed by the host).
 - Accessibility fixes: button label, contrast on step badges, heading order, main landmark.
 - Owner dashboard (mobile): new search card with one-row filter chips, Export row, and school cards with accent bar, FEE / PAID UNTIL / STUDENTS-STAFF panel and compact action buttons.
+
+## v29
+- Parent and student portals: every fee row has a Challan button that opens the real school challan (A5, uses the school's challan setup) with Print / Save PDF. It is built from the fee records already stored in Supabase, so no new table is needed.
+- Attendance: Daily / Monthly / Yearly in one row, "1 day" no longer wraps.
+- Owner dashboard mobile cards: cleaner header, stats panel, 3-column action buttons; a wrong paid-until date (e.g. year 3693) shows "Wrong date"; Months paid is limited to 1-60 when recording a payment.
