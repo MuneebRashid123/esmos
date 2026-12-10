@@ -35,3 +35,8 @@ Readable sources are `style.src.css` and `script.src.js` (edit these, then rebui
 - Parent and student portals: every fee row has a Challan button that opens the real school challan (A5, uses the school's challan setup) with Print / Save PDF. It is built from the fee records already stored in Supabase, so no new table is needed.
 - Attendance: Daily / Monthly / Yearly in one row, "1 day" no longer wraps.
 - Owner dashboard mobile cards: cleaner header, stats panel, 3-column action buttons; a wrong paid-until date (e.g. year 3693) shows "Wrong date"; Months paid is limited to 1-60 when recording a payment.
+
+## v30
+- Parent and student portal, Fees: "Get my challan" lets them generate a monthly challan (pick a month) or a yearly challan (pick a year, lists unpaid months) and print / save as PDF.
+- Admin Fees: "Send" on each unpaid challan and "Send challans to parents" for all. This queues the WhatsApp fee notice; the challan is already in the parent and student portal.
+- Challan design refreshed (banner, status chip, payable box).
