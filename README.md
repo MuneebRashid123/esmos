@@ -40,3 +40,20 @@ Readable sources are `style.src.css` and `script.src.js` (edit these, then rebui
 - Parent and student portal, Fees: "Get my challan" lets them generate a monthly challan (pick a month) or a yearly challan (pick a year, lists unpaid months) and print / save as PDF.
 - Admin Fees: "Send" on each unpaid challan and "Send challans to parents" for all. This queues the WhatsApp fee notice; the challan is already in the parent and student portal.
 - Challan design refreshed (banner, status chip, payable box).
+
+## ESMOS AI Guide (added Dec 2026)
+- Code is appended to the end of `script.js` / `script.src.js` (marker `/*ESMOS-GUIDE*/`), styles at the end of `style.css`.
+- Floating "AI Guide" button appears after sign-in in all four portals. Answers follow the signed-in role and only link to routes visible in the user's own menu.
+- Knowledge base = `TASKS`, `APPD`, `GLOSS` arrays inside the guide block (edit there to add or fix topics).
+- Voice uses the browser Web Speech API (Chrome/Edge recommended, HTTPS, microphone permission required).
+- Public website: a small launcher button (in index.html, `.eg-pre`) shows on the landing page right away; tapping it loads the app script and opens the guide in visitor mode (features, live demo, setup, login, contact). Visitor answers are the `VIS` list in the guide block. Prices are not stated anywhere; the guide sends visitors to WhatsApp for the exact amount.
+- Ask bar: a pill-shaped "Search or Ask ESMOS AI" bar (mascot + mic, rotating suggestions) sits under the header in every portal and on the public site. On mobile it collapses when the page is scrolled and the floating AI Guide button appears. Edit suggestions in `BARS` inside the guide block.
+
+## Latest update (Dec 2026)
+- AI bar: looping slide animation (enters from left, exits to right), pauses on hover/focus, respects reduced-motion. Defined in the `<style id="eg-loop">` block in index.html `<head>`.
+- AI bar is hidden on desktop (761px+); the floating AI Guide button stays.
+- Inside a school portal the bar, panel header and greeting show "<School name> AI" instead of "ESMOS AI" (script.js / script.src.js).
+- New sparkle icon in a blue circle for the AI bar and panel avatar.
+- Mobile: AI hidden on the "Choose your portal" screen.
+- Footer logo no longer stretched (`.fbr img` fix in the `eg-loop` block).
+- Cache version in index.html bumped to `c7e41d09`.

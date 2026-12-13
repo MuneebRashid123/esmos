@@ -673,7 +673,7 @@ adm=LOC?esc(S.auth.admin.u):'Signed in with email';
 return`<div class="xlw">
 <section class="xlh"><div class="xlh-r" style="--p:${pct}"><div class="xlh-n"><b>${pct}<i>%</i></b><span>set</span></div></div>
 <div class="xlh-t"><small>Portal logins</small><h2>${done} of ${all.length} ready</h2><p>${sentN} sent on WhatsApp${todayN?` · ${todayN} today`:''}</p></div>
-<div class="xlh-s"><div><b>${all.length}</b><span>Total</span></div><div><b>${done}</b><span>Password set</span></div><div class="${need?'w':''}"><b>${need}</b><span>Need one</span></div><div><b>${todayN}</b><span>Sent today</span></div></div></section>
+<div class="xlh-s"><div><b>${all.length}</b><span>Total</span></div><div><b>${done}</b><span>Ready</span></div><div class="${need?'w':''}"><b>${need}</b><span>Need one</span></div><div><b>${todayN}</b><span>Sent today</span></div></div></section>
 <div class="xla"><span class="xla-i">${LGI.shield}</span><div class="xla-t"><small>Admin account</small><b>${adm}</b></div><button class="xlb s" data-a="cpw" data-k="admin" data-id="0">Change</button></div>
 <nav class="xltb" role="tablist">${tabs.map(x=>`<button class="${t==x[0]?'on':''}" data-a="lflt" data-k="lg" data-id="${x[0]}"><span>${x[1]}</span><em>${lgRows(x[0]).length}</em></button>`).join('')}</nav>
 <section class="xlk"><div class="xlk-h"><span class="xlk-i">${LGI.bolt}</span><b>Bulk passwords</b><label class="xlk-n">Batch<input id="lgbn" data-lf="lgn" type="number" inputmode="numeric" min="1" max="500" value="${bn}"></label></div>
@@ -683,9 +683,9 @@ ${hid?`<button class="xlb w" data-a="lhid" data-k="${t}">${LGI.eye}<span>Show hi
 <div class="xlf"><label class="xlf-s">${LGI.search}<input id="lgq" data-lf="lgq" placeholder="Search name or username" value="${esc(FL.lgq||'')}" autocomplete="off"></label>
 <div class="xlf-g${t=='emp'?' one':''}">${t=='emp'?'':`<select data-lf="lgc"><option value="">All classes</option>${classes.map(c=>`<option${FL.lgc==c?' selected':''}>${esc(c)}</option>`).join('')}</select>`}<select data-lf="lgs">${[['','All status'],['need','Needs password'],['done','Password set'],['unsent','Set, not sent'],['sent','Already sent']].map(o=>`<option value="${o[0]}"${(FL.lgs||'')==o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div></div>
 <div class="xll">${show.map(r=>{const s=stt(r),g=LGG[(parseInt(String(r.cls||'').replace(/\D/g,''))||0)%LGG.length];return`<article class="xlc ${s[0]}"><div class="xlc-h"><span class="xlc-av" style="--g:${g}">${esc(ini(r.name))}</span><div class="xlc-t"><b>${esc(r.name)}</b><span>${esc(r.sub)}</span></div><span class="xlc-s">${s[1]}</span></div>
-<div class="xlc-b"><div class="xlc-f"><label>${LGI.user}Username</label><div class="xlc-u">${esc(r.user)}</div></div><div class="xlc-f"><label>${LGI.key}Password</label><input class="lpw" value="${(r.need&&!LOC)?'':esc(r.pw)}" placeholder="${r.need?'Not set':(r.pw?'':'Press Generate')}" autocomplete="off" spellcheck="false"></div></div>
-${t=='stu'?`<div class="xlc-p"><div class="xlc-pt">${LGI.shield}<span>Parent login</span></div><div class="xlc-pg"><div class="xlc-f"><label>Username</label><div class="xlc-u">${esc(r.o.phone)}</div>${r.o.guardian?`<small>${esc(r.o.guardian)}</small>`:''}</div><div class="xlc-f"><label>Password</label><div class="xlc-u">${esc(lgPP(r.o))}</div></div></div></div>`:''}
-<div class="xlc-a"><button class="xlb p" data-a="lsv" data-k="${t}" data-id="${r.id}">${LGI.save}<span>Save</span></button><button class="xlb s" data-a="lone" data-k="${t}" data-id="${r.id}">${LGI.gen}<span>Generate</span></button><button class="xlb g" data-a="shl" data-k="${t}" data-id="${r.id}">${LGI.wa}<span>WhatsApp</span></button><button class="xlb n" data-a="cpy" data-k="${t}" data-id="${r.id}">${LGI.copy}<span>Copy</span></button></div></article>`}).join('')||`<div class="xle">${LGI.empty}<b>Nobody found</b><span>Try a different search or filter.</span></div>`}</div>
+<div class="xlc-b"><div class="xlc-f"><label>${LGI.user}Username</label><input class="xin lun" value="${esc(r.user)}" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Username"></div><div class="xlc-f"><label>${LGI.key}Password</label><input class="lpw" value="${(r.need&&!LOC)?'':esc(r.pw)}" placeholder="${r.need?'Not set':(r.pw?'':'Press Generate')}" autocomplete="off" spellcheck="false"></div></div>
+${t=='stu'?`<div class="xlc-p"><div class="xlc-pt">${LGI.shield}<span>Parent login</span>${r.o.guardian?`<small>${esc(r.o.guardian)}</small>`:''}</div><div class="xlc-pg"><div class="xlc-f"><label>Username</label><input class="xin lpu" value="${esc(r.o.phone)}" inputmode="tel" autocomplete="off" spellcheck="false" aria-label="Parent username"></div><div class="xlc-f"><label>Password</label><input class="xin lpp" value="${(lgNeed('par',r.o)&&!LOC)?'':esc(r.o.ppass||'')}" placeholder="${(lgNeed('par',r.o)&&!LOC)?'Not set':'Hidden'}" autocomplete="off" spellcheck="false" aria-label="Parent password"></div></div></div>`:''}
+<div class="xlc-a"><button class="xlb p" data-a="lsv" data-k="${t}" data-id="${r.id}">${LGI.save}<span>Save</span></button><button class="xlb s" data-a="lone" data-k="${t}" data-id="${r.id}" title="Generate password" aria-label="Generate password">${LGI.gen}<span>Generate</span></button><button class="xlb g" data-a="shl" data-k="${t}" data-id="${r.id}">${LGI.wa}<span>WhatsApp</span></button><button class="xlb n" data-a="cpy" data-k="${t}" data-id="${r.id}" title="Copy login" aria-label="Copy login">${LGI.copy}<span>Copy</span></button></div></article>`}).join('')||`<div class="xle">${LGI.empty}<b>Nobody found</b><span>Try a different search or filter.</span></div>`}</div>
 <div class="xlpg"><button class="xlb s" data-a="lpg" data-id="${pg-1}"${pg<=1?' disabled':''}>Previous</button><span><b>Page ${pg} of ${pages}</b><small>${list.length} people</small></span><button class="xlb s" data-a="lpg" data-id="${pg+1}"${pg>=pages?' disabled':''}>Next</button></div></div>`}
 function lgnsOld(){const T=(h,rows)=>`<div class="card" style="margin-bottom:18px"><h3>${h}</h3><div class="tw"><table><thead><tr><th>Name</th><th>Username</th><th>Password</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`,r=(a,b,c,k,id)=>`<tr><td>${a}</td><td>${esc(b)}</td><td>${esc(c)}</td><td class="ac"><button class="bt sm" data-a="cpw" data-k="${k}" data-id="${id}">Change</button></td></tr>`;
 return`<div class="card" style="margin-bottom:18px"><div class="tb"><h3>Admin account</h3><button class="bt" data-a="cpw" data-k="admin" data-id="0">Change</button></div><div class="cb"><span>Username</span><b style="margin-left:auto">${esc(S.auth.admin.u)}</b></div></div>`+T('Employee logins',S.staff.map(s=>r(esc(s.name)+' ('+esc(s.role)+')',s.user,s.pass,'emp',s.id)).join(''))+T('Parent logins (username = WhatsApp number)',S.students.map(s=>r(esc(s.guardian)+' (parent of '+esc(s.name)+')',s.phone,s.ppass,'par',s.id)).join(''))+T('Student logins (username = admission no)',S.students.map(s=>r(esc(s.name)+' ('+esc(s.cls)+')',s.adm,s.spass,'stu',s.id)).join(''))+'<p class="mu">Share these with each person. Everyone can open only their own portal.</p>'}
@@ -824,7 +824,17 @@ edit(k,id){const c=C[k],r=S[SK(k)].find(x=>x.id==id);form('Edit '+NAME[k],c.f,r,
 del(k,id){form('Delete this '+NAME[k]+'?',[],{},()=>{S[SK(k)]=S[SK(k)].filter(x=>x.id!=id);if(k=='students'){S.fees=S.fees.filter(f=>f.sid!=id);S.exams=S.exams.filter(e=>e.sid!=id)}lg('Deleted '+NAME[k]);toast('Deleted')},'Delete')},
 lflt(k,id){FL[k]=id;FL.lgp=1;FL.lgq='';FL.lgc='';FL.lgs='';draw()},
 lpg(k,id){FL.lgp=+id;draw()},
-lsv(k,id,b){const r=lgRows(k).find(x=>x.id==id),v=(b.closest('tr,.xlc').querySelector('.lpw').value||'').trim();if(!r)return;if(!v){toast('Type a password first');return}if(LGDEF.indexOf(v)>-1){toast('Choose a different password (not a default one)');return}if(lgRows(k).some(x=>x.id!=r.id&&!x.need&&x.pw==v)){toast('Another person already has this password. Use a different one.');return}lgSetPw(k,r,v);lg('Login changed');try{save()}catch(e){}toast('Saved');draw()},
+lsv(k,id,b){const r=lgRows(k).find(x=>x.id==id);if(!r)return;const c=b.closest('tr,.xlc'),g=q=>{const e=c.querySelector(q);return e?String(e.value||'').trim():null},nu=g('.lun'),v=g('.lpw'),pu=g('.lpu'),pp=g('.lpp'),o=r.o,oldKey=lgKey(k,o);
+if(nu!==null){if(!nu){toast('Type a username first');return}if(/\s/.test(nu)){toast('Username cannot have spaces');return}if(lgRows(k).some(x=>x.id!=r.id&&String(x.user||'').toLowerCase()==nu.toLowerCase())){toast('This username is already used. Choose a different one.');return}}
+if(v===''&&(r.need||!r.pw)){toast('Type a password first');return}
+if(v){if(LGDEF.indexOf(v)>-1){toast('Choose a different password (not a default one)');return}if(lgRows(k).some(x=>x.id!=r.id&&!x.need&&x.pw==v)){toast('Another person already has this password. Use a different one.');return}}
+let parOld=null;if(k=='stu'&&pu!==null){if(!pu){toast('Type the parent username first');return}if(/\s/.test(pu)){toast('Parent username cannot have spaces');return}parOld=intl(o.phone);if(intl(pu)!=parOld&&S.students.some(x=>intl(x.phone)==intl(pu)&&intl(x.phone)!=parOld&&x.guardian!=o.guardian)){toast('This parent username is already used by another family.');return}}
+if(k=='stu'&&pp&&LGDEF.indexOf(pp)>-1){toast('Choose a different parent password (not a default one)');return}
+let uc=0;if(nu!==null&&nu!=String(r.user||'')){uc=1;if(k=='stu')o.adm=nu;else if(k=='emp')o.user=nu;else(r.kids||[o]).forEach(s=>s.phone=nu)}
+if(v){lgSetPw(k,r,v)}
+if(k=='stu'&&parOld!==null){const fam=S.students.filter(x=>intl(x.phone)==parOld);if(pu!=String(o.phone||'')){fam.forEach(x=>x.phone=pu);uc=1}if(pp&&pp!=String(o.ppass||'')){fam.forEach(x=>x.ppass=pp);uc=1}}
+if(uc){S.pwset=S.pwset||{};const nk=lgKey(k,o);if(S.pwset[oldKey]&&nk!=oldKey)S.pwset[nk]=1;if(S.lgsent)delete S.lgsent[k+r.id]}
+lg('Login changed');try{save()}catch(e){}toast('Saved');draw()},
 lcls(k){const all=lgRows(k).sort((a,b)=>clsNum(a.cls)-clsNum(b.cls)||String(a.name||'').localeCompare(String(b.name||''))),role=k=='emp'?'employee':k=='par'?'parent':'student',g={};all.forEach(r=>{const c=r.cls||'No class';(g[c]=g[c]||[]).push(r)});const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print');return}
 w.document.write('<title>Class-wise logins</title><style>body{font:13px Arial;margin:14px}h2{margin:18px 0 6px;border-bottom:2px solid #1d4ed8;padding-bottom:3px;page-break-after:avoid}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:5px 8px;text-align:left}th{background:#eef3ff}.c{page-break-inside:avoid}</style><h1>'+esc(S.set.name)+' - '+role+' logins (class-wise)</h1><p>Link: '+esc(LBASE())+'#'+role+'-login</p>'+Object.keys(g).map(c=>'<div class="c"><h2>'+esc(c)+' ('+g[c].length+')</h2><table><tr><th>#</th><th>Name</th><th>'+'Username'+'</th><th>Password</th>'+(k=='stu'?'<th>Parent username</th><th>Parent password</th>':'')+'</tr>'+g[c].map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.name)+'<br><small>'+esc(r.sub)+'</small></td><td><b>'+esc(r.user)+'</b></td><td><b>'+((r.need&&!LOC)?'(not set)':r.pw?esc(r.pw):'(hidden)')+'</b></td>'+(k=='stu'?'<td><b>'+esc(r.o.phone)+'</b><br><small>'+esc(r.o.guardian||'')+'</small></td><td><b>'+esc(lgPP(r.o))+'</b></td>':'')+'</tr>').join('')+'</table></div>').join('')+'<script>setTimeout(function(){print()},300)<\/script>');w.document.close()},
 lhid(k){const todo=lgRows(k).filter(r=>!r.need&&!r.pw);if(!todo.length){toast('Nothing hidden');return}if(!confirm('Make '+todo.length+' hidden password(s) visible?\n\nEach of these people gets a NEW password, and their old password stops working. Send them the new one.'))return;todo.forEach(r=>lgSetPw(k,r,lgGen(k)));lg('Hidden passwords regenerated: '+todo.length);try{save()}catch(e){}toast(todo.length+' new passwords created');FL.lgs='unsent';FL.lgp=1;draw()},
@@ -3130,3 +3140,671 @@ H.gcm=function(){const e=document.querySelector('[data-gcm]');if(e&&e.value)ESMO
 H.gcy=function(k,id){const e=document.querySelector('[data-gcy]');if(e&&e.value)ESMOS_CHALLAN.viewYear(id,e.value)};
 H.chsend=function(k,id){const r=S.fees.find(f=>f.id==id);if(!r)return;feeNotify([r.sid]);save();draw();toast('Challan sent to the parent portal and the WhatsApp queue')};
 H.chsall=function(){const ids=[...new Set(S.fees.filter(f=>(+f.paid||0)<(+f.amount||0)).map(f=>f.sid))];if(!ids.length){toast('No unpaid challans to send');return}if(!confirm('Send unpaid challans to '+ids.length+' parent(s)? They are also visible in each parent and student portal.'))return;feeNotify(ids);save();draw();toast('Challans sent to '+ids.length+' parent(s)')};
+;/*ESMOS-GUIDE*/
+;(function(){'use strict';var D=document,W=window;try{
+/* ===== ESMOS AI Guide: knowledge base (built from the real ESMOS screens) ===== */
+var NAMES={dashboard:"Dashboard",announce:"Announcements",rating:"Ratings & Rankings",complaints:"Complaints",students:"Students",fees:"Fee Management",xfees:"Extra Fees",whatsapp:"WhatsApp Automation",attendance:"Attendance",staff:"Teachers & Staff",reports:"Staff Weekly Reports",exams:"Examinations & Results",homework:"Homework & Assignments",approvals:"Approvals",timetable:"Timetable",datesheet:"Datesheet & Scheme",finance:"Finance",payroll:"Payroll",admissions:"Admissions",parents:"Parent Portal",roles:"Roles & Permissions",setup:"Settings & Security",logins:"Portal Logins",me:"My Profile",myatt:"My Attendance",mytt:"My Timetable",mydsh:"Datesheet & Scheme",adash:"Accounts Dashboard",acollect:"Collect Fee",apays:"Payments & Daily Report",adef:"Defaulters",student:"My Portal",prate:"Performance",pfee:"Fees",patt:"Attendance",pres:"Results",phw:"Homework",ptt:"Timetable",pdsh:"Datesheet & Scheme","hubs:apps":"Mini Apps","hubs:help":"Help Center","hubs:guide":"User Guide","hubs:sec":"Security & Privacy","hubs:about":"About ESMOS"};
+var APPD={
+dashboard:["Your school at a glance: students by class, fee status, recent payments, new students and attendance.","School ka overview: class-wise students, fee status, recent payments, naye students aur attendance."],
+announce:["Send notices and updates to parents, students and teachers.","Parents, students aur teachers ko notices aur updates bhejne ke liye."],
+rating:["Weekly ratings and class rankings (Study, Behaviour, Cleanliness, Discipline, Class Participation, Homework).","Weekly ratings aur class rankings (Study, Behaviour, Cleanliness, Discipline, Class Participation, Homework)."],
+complaints:["Complaints from parents, replies and follow-up.","Parents ki complaints, un ke jawab aur follow-up."],
+students:["Registration, student profiles, class assignment, promotion and class management.","Student registration, profiles, class assignment, promotion aur classes ka intezam."],
+fees:["Challans, fee collection, payments, discounts, receipts and defaulters.","Challans, fee collection, payments, discount, receipts aur defaulters."],
+xfees:["One-time fees such as security, stationery and uniform.","Aik martaba wali fees jaise security, stationery aur uniform."],
+whatsapp:["Reminders, alerts and notices sent to parents on WhatsApp.","Parents ko WhatsApp par reminders, alerts aur notices bhejna."],
+attendance:["Mark, correct and review student and teacher attendance.","Students aur teachers ki attendance lagana, theek karna aur dekhna."],
+staff:["Teacher and staff profiles, class teacher and subject assignment, class access and salary structure.","Teachers aur staff ki profiles, class teacher aur subject assignment, class access aur salary structure."],
+reports:["Teachers submit weekly reports and the admin reviews them.","Teachers weekly report submit karte hain aur admin review karta hai."],
+exams:["Enter marks, add subjects, build report cards and send them for approval.","Marks enter karna, subjects add karna, report cards banana aur approval ke liye bhejna."],
+homework:["Give homework and assignments to a class or to students by name.","Class ya students ko naam se homework aur assignments dena."],
+approvals:["The admin approves report cards before students and parents can see them.","Admin report cards approve karta hai, us ke baad students aur parents dekh sakte hain."],
+timetable:["Class timetables, periods, period timings and substitutes.","Class timetable, periods, period timings aur substitutes."],
+datesheet:["Exam datesheets and the lesson scheme for every class.","Har class ki exam datesheet aur lesson scheme."],
+finance:["Revenue, expenses, net profit and fees by class.","Revenue, expenses, net profit aur class-wise fees."],
+payroll:["Monthly salaries, salary slips and salary payments.","Mahana salaries, salary slips aur salary payments."],
+admissions:["Admission applications from application to enrollment.","Admission applications, application se enrollment tak."],
+parents:["Preview exactly what a parent sees in the Parent Portal.","Dekhein ke Parent Portal mein parent ko kya nazar aata hai."],
+roles:["Access control: module permissions, individual teacher permissions, teacher assignment, activity log and login history.","Access control: module permissions, individual teacher permissions, teacher assignment, activity log aur login history."],
+setup:["School profile, branding, classes, password and security, backup and restore.","School profile, branding, classes, password aur security, backup aur restore."],
+logins:["Usernames and passwords for every portal: students, parents and teachers.","Har portal ke usernames aur passwords: students, parents aur teachers."],
+me:["Your profile, salary payments, weekly reports and assigned classes.","Aap ki profile, salary payments, weekly reports aur assigned classes."],
+myatt:["Mark and review your own attendance.","Apni attendance lagana aur dekhna."],
+mytt:["Your personal weekly timetable.","Aap ka apna weekly timetable."],
+mydsh:["Exam datesheets and the lesson scheme.","Exam datesheets aur lesson scheme."],
+adash:["Collections, dues and expenses at a glance.","Collections, dues aur expenses ek nazar mein."],
+acollect:["Find a student by roll no, admission no or name and collect the fee.","Roll no, admission no ya naam se student dhoondein aur fee wasool karein."],
+apays:["Every payment received, by date and payment mode.","Har wasool hui payment, date aur mode ke hisaab se."],
+adef:["Overdue fees and parent reminders.","Overdue fees aur parents ko reminders."],
+student:["Your home page: attendance, fees and results.","Aap ka home page: attendance, fees aur results."],
+prate:["Ratings, weekly progress and teacher feedback.","Ratings, weekly progress aur teacher feedback."],
+pfee:["Fee challans, payment status and challan records for every month and year.","Fee challans, payment status aur har mahine/saal ke challan records."],
+patt:["Daily, monthly and yearly attendance record.","Rozana, mahana aur salana attendance record."],
+pres:["Report card with marks and grades.","Marks aur grades ke saath report card."],
+phw:["Homework and assignments from teachers.","Teachers ki taraf se homework aur assignments."],
+ptt:["Weekly class timetable.","Haftawar class timetable."],
+pdsh:["Exam datesheet and lesson scheme.","Exam datesheet aur lesson scheme."]};
+/* id | roles(a=admin e=employee p=parent s=student) | route (role:route list, a|b = first available) | EN title | UR title | keywords | EN steps | UR steps | EN tip | UR tip */
+var TASKS=[
+["att-mark","ae","attendance","Mark student attendance","Students ki attendance lagana","attendance mark student class present absent daily today save lagana hazri parents alert",
+"Open <b>Attendance</b> and stay on the <b>Students</b> tab.¦Pick the class (the class buttons show how many are marked, like 2/2) and the date. Use <b>← Previous</b> / <b>Next →</b> to change the day.¦Tap <b>P</b> (present), <b>A</b> (absent), <b>L</b> (leave) or <b>T</b> (late) for each student. Tip: tap <b>Mark all present</b> first, then change only the absent ones.¦Tap <b>Save and alert parents</b>. Use <b>Next class →</b> to go to the next class.",
+"<b>Attendance</b> kholen aur <b>Students</b> tab par rahein.¦Class chunein (class buttons par 2/2 jaisa count dikhta hai) aur date chunein. Din badalne ke liye <b>← Previous</b> / <b>Next →</b> dabayen.¦Har student ke liye <b>P</b> (present), <b>A</b> (absent), <b>L</b> (leave) ya <b>T</b> (late) dabayen. Aasan tareeqa: pehle <b>Mark all present</b> dabayen, phir sirf ghair-hazir students badlein.¦<b>Save and alert parents</b> dabayen. Agli class ke liye <b>Next class →</b> dabayen.",
+"A wrong mark can be corrected later from the same screen.","Galat mark baad mein isi screen se theek ho sakta hai."],
+["att-teachers","a","attendance","Mark teachers' attendance","Teachers ki attendance lagana","attendance teacher staff mark today ustad hazri",
+"Open <b>Attendance</b>.¦Switch to the <b>Teachers</b> tab.¦Mark each teacher present or absent and save.",
+"<b>Attendance</b> kholen.¦<b>Teachers</b> tab par jayen.¦Har teacher ko present ya absent mark karke save karein.","",""],
+["att-own","e","myatt","My own attendance (check in)","Meri apni attendance","attendance my own mark teacher myself meri apni",
+"Open <b>My Attendance</b>.¦Tap <b>Mark today's attendance</b>.¦Your records are listed below. Filter them by year and month.",
+"<b>My Attendance</b> kholen.¦<b>Mark today's attendance</b> dabayen.¦Neeche aap ka record nazar ayega. Saal aur mahine se filter kar sakte hain.","",""],
+["att-report","a","attendance","See attendance reports","Attendance ki report dekhna","attendance report class percent percentage monthly view check history graph",
+"Open <b>Attendance</b>.¦Use <b>Class-wise</b> for each class's attendance % this month, or <b>Today</b> for today's picture.¦The <b>Dashboard</b> also shows an attendance graph for the last 5 days.",
+"<b>Attendance</b> kholen.¦<b>Class-wise</b> tab mein har class ki is mahine ki attendance % dekhein, ya <b>Today</b> tab mein aaj ki.¦<b>Dashboard</b> par pichle 5 din ka attendance graph bhi hota hai.","",""],
+["att-view","ps","patt","See attendance record","Attendance dekhna","attendance view see check record daily monthly yearly absent present dekhna my",
+"Open <b>Attendance</b>.¦Choose <b>Daily</b>, <b>Monthly</b> or <b>Yearly</b>.¦Pick the month, year or date you want to check.",
+"<b>Attendance</b> kholen.¦<b>Daily</b>, <b>Monthly</b> ya <b>Yearly</b> chunein.¦Jo mahina, saal ya date dekhni hai wo chunein.","",""],
+["fee-collect","ae","fees|acollect","Collect a fee payment","Fee wasool karna (payment lena)","fee collect payment receive pay paid jama wasool student parent amount cash collection partial receipt",
+"Open <b>Fee Management</b> (accountants: <b>Collect Fee</b>).¦Find the student in <b>Unpaid students</b>, or search by name, roll no or class.¦Tap <b>Collect</b>, enter the amount received and confirm. A part payment shows as <b>Partial</b>.¦After saving, tap <b>Receipt</b> on that record to print or share the receipt.",
+"<b>Fee Management</b> kholen (accountant: <b>Collect Fee</b>).¦<b>Unpaid students</b> mein student dhoondein, ya naam, roll no ya class se search karein.¦<b>Collect</b> dabayen, wasool hui raqam likhein aur confirm karein. Adhi payment ho to status <b>Partial</b> dikhega.¦Save ke baad us record par <b>Receipt</b> dabakar receipt print ya share karein.",
+"Paid fees move into revenue as soon as the payment is recorded.","Payment record hote hi fee revenue mein shamil ho jati hai."],
+["fee-edit","ae","fees","Update a student's fee record","Student ki fee update karna","fee edit update change student record amount discount correct delete history wrong galat",
+"Open <b>Fee Management</b> and go to <b>Student fee records</b>.¦Search the student by name, roll no or class. You can also filter by month, year or status (<b>Paid</b>, <b>Unpaid</b>, <b>Partial</b>).¦On the student's record tap <b>Edit</b> to change the details, <b>Discount</b> to give a discount, <b>History</b> to see past payments, or <b>Delete</b> to remove a wrong record.¦Save your change.",
+"<b>Fee Management</b> kholen aur <b>Student fee records</b> tak jayen.¦Student ko naam, roll no ya class se search karein. Month, year ya status (<b>Paid</b>, <b>Unpaid</b>, <b>Partial</b>) se filter bhi kar sakte hain.¦Student ke record par <b>Edit</b> se details badlein, <b>Discount</b> se discount dein, <b>History</b> se purani payments dekhein, ya galat record ko <b>Delete</b> karein.¦Tabdeeli save karein.",
+"If you only need to record money received, use Collect instead of Edit.","Agar sirf paisay wasool karne hain to Edit ke bajaye Collect use karein."],
+["fee-challan","ae","fees","Generate and send fee challans","Fee challans banana aur bhejna","challan generate monthly yearly create send print parents banana voucher slip bulk",
+"Open <b>Fee Management</b>.¦Set the amounts first in <b>Class-wise fee structure</b> (and <b>New fee</b> for extra heads).¦Tap <b>Generate monthly challans</b> (or <b>Generate yearly challans</b>) and choose the class and month.¦Tap <b>Send challans to parents</b> to send them, or <b>Print challans</b> to print.",
+"<b>Fee Management</b> kholen.¦Pehle <b>Class-wise fee structure</b> mein raqam set karein (aur zaroorat ho to <b>New fee</b>).¦<b>Generate monthly challans</b> (ya <b>Generate yearly challans</b>) dabayen aur class aur mahina chunein.¦<b>Send challans to parents</b> se bhejein, ya <b>Print challans</b> se print karein.",
+"Use <b>Challan setup</b> to adjust how the challan looks.","Challan ka design/details <b>Challan setup</b> se badlein."],
+["fee-structure","ae","fees","Set the class-wise fee structure","Class-wise fee structure set karna","fee structure class set amount monthly tuition head price rate setup",
+"Open <b>Fee Management</b>.¦Tap <b>Class-wise fee structure</b>.¦Enter the fee amount for each class and save.¦Use <b>New fee</b> to add another type of fee.",
+"<b>Fee Management</b> kholen.¦<b>Class-wise fee structure</b> dabayen.¦Har class ki fee likhein aur save karein.¦Doosri qism ki fee ke liye <b>New fee</b> use karein.","",""],
+["fee-pending","ae","fees|adef","See unpaid fees and defaulters","Unpaid fees aur defaulters dekhna","fee unpaid pending defaulter overdue due baqaya list reminder students not paid kis ne nahi diya",
+"Open <b>Fee Management</b>. The <b>Unpaid students</b> list shows who still owes fees, and the filters <b>Unpaid</b> and <b>Partial</b> narrow the records.¦Accountants can open <b>Defaulters</b> to see overdue fees with parent reminders.¦To remind parents, open <b>WhatsApp Automation</b> and tap <b>Run reminders now</b>.",
+"<b>Fee Management</b> kholen. <b>Unpaid students</b> list mein dikhta hai kis ki fee baqi hai, aur <b>Unpaid</b> / <b>Partial</b> filters se records chhote kar sakte hain.¦Accountant <b>Defaulters</b> app mein overdue fees aur parents ke reminders dekh sakte hain.¦Parents ko yaad dilane ke liye <b>WhatsApp Automation</b> mein <b>Run reminders now</b> dabayen.",
+"Finance shows the total Pending fees too.","Finance mein kul Pending fees bhi nazar aati hain."],
+["fee-history","ae","fees|apays","Find a receipt or payment history","Receipt ya payment history dekhna","fee receipt history payment record past paid date mode report daily rasid",
+"Open <b>Fee Management</b> and find the student's record.¦Tap <b>Receipt</b> for a paid record, or <b>History</b> to see every payment.¦Accountants: open <b>Payments & Daily Report</b> to see all payments by date and mode.",
+"<b>Fee Management</b> kholen aur student ka record dhoondein.¦Paid record par <b>Receipt</b>, ya tamam payments ke liye <b>History</b> dabayen.¦Accountant <b>Payments & Daily Report</b> mein tamam payments date aur mode ke hisaab se dekh sakte hain.","",""],
+["fee-extra","ae","xfees","Add extra one-time fees","Extra fees lagana","extra fee security stationery uniform one time other add charge",
+"Open <b>Extra Fees</b>.¦Tap <b>Add extra fees</b>, choose the student(s) and the fee type (security, stationery, uniform, etc.).¦Use <b>Print fee list</b> or <b>Print challans</b> when needed.",
+"<b>Extra Fees</b> kholen.¦<b>Add extra fees</b> dabayen, student(s) aur fee ki qism (security, stationery, uniform wagera) chunein.¦Zaroorat par <b>Print fee list</b> ya <b>Print challans</b> dabayen.","",""],
+["fee-view","ps","pfee","View or download the fee challan","Fee challan dekhna / download karna","fee challan view download see status paid unpaid pending month year generate dekhna kahan my",
+"Open <b>Fees</b>.¦Choose <b>Monthly</b> or <b>Yearly</b> and pick the month or year.¦Tap <b>Challan</b> to open the challan. <b>Challan records</b> lists every month and year with its status.",
+"<b>Fees</b> kholen.¦<b>Monthly</b> ya <b>Yearly</b> chunein aur mahina ya saal select karein.¦<b>Challan</b> dabakar challan kholen. <b>Challan records</b> mein har mahine aur saal ka status dekh sakte hain.",
+"Fees are paid at the school. Your payment shows as Paid after the school records it.","Fees school mein jama hoti hai. School record kar de to status Paid ho jata hai."],
+["fee-fine","ae","fees","Fines and late fees","Fine / late fee ka masla","fee fine penalty late challan charge jurmana overdue apply mark add remove waive",
+"Fines are part of <b>Fee Management</b>, together with challans and payments.¦Open <b>Challan setup</b> to check how fines are applied on challans.¦To change the amount for one student, open <b>Student fee records</b>, find the student and tap <b>Edit</b> (or <b>Discount</b>).¦If you cannot find the option you need, tap Contact support and we will guide you.",
+"Fine <b>Fee Management</b> ka hissa hai, challans aur payments ke saath.¦<b>Challan setup</b> mein dekhein ke challans par fine kaise lagta hai.¦Aik student ki raqam badalni ho to <b>Student fee records</b> mein student dhoondein aur <b>Edit</b> (ya <b>Discount</b>) dabayen.¦Zaroori option na mile to Contact support dabayen, hum rehnumai karenge.","",""],
+["wa-remind","ae","whatsapp","Send WhatsApp reminders and messages to parents","Parents ko WhatsApp reminders/messages bhejna","whatsapp reminder alert message send parents fee absent announcement holiday template automatic rule overdue bhejna sms",
+"Open <b>WhatsApp Automation</b>.¦Under <b>Automatic rules</b>, switch on the reminders you want (fee reminder after the due date, absent alerts, payment receipts).¦To send now, tap <b>Run reminders now</b>.¦For a custom message use <b>Send a message</b>: choose who gets it, pick a template (Fee reminder, Absent alert, Announcement, Holiday), edit the text and tap <b>Send on WhatsApp</b>.¦Track <b>All</b>, <b>Queued</b> and <b>Sent</b> messages in the log.",
+"<b>WhatsApp Automation</b> kholen.¦<b>Automatic rules</b> mein jo reminders chahiye on karein (due date ke baad fee reminder, absent alert, payment receipt).¦Abhi bhejne ke liye <b>Run reminders now</b> dabayen.¦Apna message bhejne ke liye <b>Send a message</b> use karein: kis ko bhejna hai chunein, template (Fee reminder, Absent alert, Announcement, Holiday) lein, text badlein aur <b>Send on WhatsApp</b> dabayen.¦Log mein <b>All</b>, <b>Queued</b> aur <b>Sent</b> messages dekh sakte hain.",
+"Parent numbers must be in 03xx xxxxxxx or 923xx xxxxxxx format.","Parent ka number 03xx xxxxxxx ya 923xx xxxxxxx format mein hona chahiye."],
+["stu-add","ae","students","Add a new student","Naya student add karna","student add new create register enroll naya bacha profile daakhil",
+"Open <b>Students</b>.¦Tap <b>Add student</b>.¦Fill in the student's details: name, class, guardian and the guardian's WhatsApp number. Then save.¦The student appears under their class. Their portal login can be set in <b>Portal Logins</b>.",
+"<b>Students</b> kholen.¦<b>Add student</b> dabayen.¦Student ki details likhein: naam, class, guardian aur guardian ka WhatsApp number. Phir save karein.¦Student apni class mein nazar aa jayega. Us ka portal login <b>Portal Logins</b> mein set hota hai.",
+"The parent's WhatsApp number is the parent's login username.","Parent ka WhatsApp number hi parent ka login username hota hai."],
+["stu-find","ae","students","Find or edit a student","Student dhoondna ya edit karna","student find search edit update change details profile class guardian phone number correct delete badalna",
+"Open <b>Students</b>.¦Type in the search box (name, roll no or guardian), or tap a class button to see only that class. <b>Expand all</b> opens every class.¦Open the student's record to view or edit the details, then save.¦To move a student to another class, edit their class the same way (or use Promote at the end of a session).",
+"<b>Students</b> kholen.¦Search box mein naam, roll no ya guardian likhein, ya class button dabayen. <b>Expand all</b> se saari classes khul jati hain.¦Student ka record khol kar details dekhein ya edit karke save karein.¦Class badalni ho to isi tarah class edit karein (ya session ke end par Promote use karein).","",""],
+["stu-promote","a","students","Promote students to the next class / start a new session","Students ko agli class mein promote karna","promote promotion new session next class year end move upgrade naya session all students change class bulk",
+"Open <b>Students</b>.¦Tap <b>Promote / New session</b> to promote everyone, or tap <b>Promote</b> on a single class.¦Check the list and confirm.¦The promotion order follows your class order in <b>Settings & Security → Classes</b>.",
+"<b>Students</b> kholen.¦Sab ko promote karne ke liye <b>Promote / New session</b>, ya aik class ke liye us class par <b>Promote</b> dabayen.¦List dekh kar confirm karein.¦Promotion ki tarteeb <b>Settings & Security → Classes</b> mein class order ke mutabiq hoti hai.","",""],
+["class-create","a","setup|students","Create a new class","Nayi class banana","class create new add nursery prep kg play group manage classes naya section banana",
+"Open <b>Settings & Security</b> and find <b>Classes</b> (or tap <b>+ Manage classes</b> in Students).¦Type the new class name, for example <i>Nursery</i>, and tap <b>Add</b>. Quick buttons such as <b>+ Nursery</b> and <b>+ Prep</b> add common classes in one tap.¦The new class appears automatically in admissions, students, attendance, exams, fees and timetable.",
+"<b>Settings & Security</b> mein <b>Classes</b> kholen (ya Students mein <b>+ Manage classes</b> dabayen).¦Nayi class ka naam likhein, jaise <i>Nursery</i>, aur <b>Add</b> dabayen. <b>+ Nursery</b>, <b>+ Prep</b> jaise quick buttons aik tap mein common classes add kar dete hain.¦Nayi class admissions, students, attendance, exams, fees aur timetable mein khud nazar aane lagti hai.",
+"The order of classes is also the promotion order.","Classes ki tarteeb hi promotion ki tarteeb hoti hai."],
+["adm-apply","ae","admissions","Handle admission applications","Admission applications sambhalna","admission form application new apply approve reject waiting list enroll dakhila applicant online",
+"Open <b>Admissions</b>.¦Tap <b>New application</b> and enter the applicant's details.¦Use the tabs <b>Applied</b>, <b>Waiting</b>, <b>Approved</b> and <b>Rejected</b> to see each stage.¦On an application tap <b>Approve</b> to enroll, <b>Waiting list</b> to hold it, or <b>Reject</b>.",
+"<b>Admissions</b> kholen.¦<b>New application</b> dabayen aur applicant ki details likhein.¦<b>Applied</b>, <b>Waiting</b>, <b>Approved</b> aur <b>Rejected</b> tabs se har marhala dekhein.¦Application par <b>Approve</b> (enroll), <b>Waiting list</b> (rok kar rakhna) ya <b>Reject</b> dabayen.","",""],
+["staff-add","ae","staff","Add a teacher or staff member","Teacher / staff add karna","teacher staff add new create register employee salary profile role hire naya",
+"Open <b>Teachers & Staff</b>.¦Tap <b>Add staff</b>.¦Enter the profile: name, role, subjects/classes and salary structure, then save.¦Set their portal login in <b>Portal Logins → Teachers</b>.",
+"<b>Teachers & Staff</b> kholen.¦<b>Add staff</b> dabayen.¦Profile likhein: naam, role, subjects/classes aur salary structure, phir save karein.¦Us ka portal login <b>Portal Logins → Teachers</b> mein set karein.","",""],
+["class-teacher","a","staff|roles","Make a teacher the Class Teacher","Teacher ko Class Teacher banana","classteacher teacher class assign make set subject incharge banana appoint",
+"Open <b>Teachers & Staff</b>.¦Find the teacher and tap <b>Edit</b>.¦Set the <b>Class Teacher</b> class (and the subjects they teach) and save.¦Check the result in <b>Roles & Permissions → Teacher assignment</b>, which lists every class with its Class Teacher and subject teachers.",
+"<b>Teachers & Staff</b> kholen.¦Teacher ko dhoondein aur <b>Edit</b> dabayen.¦<b>Class Teacher</b> wali class (aur jo subjects parhate hain) set karke save karein.¦Nateeja <b>Roles & Permissions → Teacher assignment</b> mein dekhein, jahan har class ka Class Teacher aur subject teachers likhe hote hain.",
+"Teacher assignment is view-only in Roles & Permissions. Change it from Teachers & Staff.","Roles & Permissions mein Teacher assignment sirf dekhne ke liye hai. Badalna Teachers & Staff se hota hai."],
+["teacher-access","a","staff|roles","Control what a teacher can open","Teacher ko kya kholne ki ijazat hai (access/permissions)","teacher access permission module allow block class access role rights restrict ijazat dikhna",
+"To choose which classes a teacher can use: open <b>Teachers & Staff</b> and tap <b>Class access</b> on that teacher.¦To choose which mini apps a teacher can open: open <b>Roles & Permissions</b> and use <b>Module permissions</b> for a whole role, or <b>Individual teacher permissions</b> for one person.¦<b>Reset to default</b> restores the standard permissions.",
+"Teacher kaun si classes use kare: <b>Teachers & Staff</b> mein us teacher par <b>Class access</b> dabayen.¦Teacher kaun se mini apps khol sake: <b>Roles & Permissions</b> mein pure role ke liye <b>Module permissions</b>, ya aik shakhs ke liye <b>Individual teacher permissions</b> use karein.¦<b>Reset to default</b> standard permissions wapas laata hai.","",""],
+["roles-log","a","roles","See the activity log and login history","Activity log aur login history dekhna","activity log history login who did audit track security record kis ne kiya",
+"Open <b>Roles & Permissions</b>.¦Scroll to <b>Activity log</b> to see who did what, and <b>Login history</b> to see who signed in.¦Use <b>CSV</b>, <b>Excel</b> or <b>Print</b> to export.",
+"<b>Roles & Permissions</b> kholen.¦<b>Activity log</b> mein dekhein kis ne kya kiya, aur <b>Login history</b> mein kaun login hua.¦Export ke liye <b>CSV</b>, <b>Excel</b> ya <b>Print</b> use karein.","",""],
+["exam-marks","ae","exams","Enter exam marks","Exam ke marks enter karna","marks enter exam result add subject test monthly midterm final save grade number likhna",
+"Open <b>Examinations & Results</b>.¦Pick the class, the test (<b>Monthly test</b>, <b>Midterm</b> or <b>Final</b>) and the subject. Use <b>+ Add subject</b> if a subject is missing.¦Type each student's marks, then tap <b>Save all marks</b>. For one student only, use <b>Add single mark</b>.¦Fix a mistake later with <b>Edit</b> or <b>Delete</b> on that mark.",
+"<b>Examinations & Results</b> kholen.¦Class, test (<b>Monthly test</b>, <b>Midterm</b> ya <b>Final</b>) aur subject chunein. Subject na ho to <b>+ Add subject</b> dabayen.¦Har student ke marks likhein aur <b>Save all marks</b> dabayen. Sirf aik student ke liye <b>Add single mark</b> use karein.¦Ghalti ho to us mark par <b>Edit</b> ya <b>Delete</b> dabayen.",
+"You can only enter marks for subjects set for that class.","Sirf wohi subjects ke marks enter ho sakte hain jo us class ke liye set hain."],
+["exam-send","ae","exams","Send results for approval","Results ko approval ke liye bhejna","result report card send approval admin publish pipeline submit",
+"Open <b>Examinations & Results</b> after entering all marks.¦Open <b>Report cards</b> to check a student's report card.¦Tap <b>Send class to admin for approval</b>.¦The admin approves it in <b>Approvals</b>; only then can students and parents see it.",
+"Saare marks enter karne ke baad <b>Examinations & Results</b> kholen.¦<b>Report cards</b> mein kisi student ka report card check karein.¦<b>Send class to admin for approval</b> dabayen.¦Admin <b>Approvals</b> mein approve karta hai; us ke baad hi students aur parents dekh sakte hain.","",""],
+["exam-approve","ae","approvals","Approve report cards","Report cards approve karna","approve approval report card result admin publish view teacher marks check",
+"Open <b>Approvals</b>.¦You'll see <b>Teacher-wise marks</b> waiting for approval.¦Tap <b>View</b> to check the report cards, then approve them.¦After approval students and parents can see the results.",
+"<b>Approvals</b> kholen.¦<b>Teacher-wise marks</b> mein approval ke muntazir marks nazar ayenge.¦<b>View</b> dabakar report cards check karein, phir approve karein.¦Approval ke baad students aur parents results dekh sakte hain.","",""],
+["result-view","ps","pres","See the result / report card","Result / report card dekhna","result report card marks grade view see check natija kahan milega position my",
+"Open <b>Results</b>.¦Your report card with marks and grades is shown there.",
+"<b>Results</b> kholen.¦Wahan marks aur grades ke saath report card nazar aata hai.",
+"Results appear only after the school approves them.","Results school ke approve karne ke baad hi nazar aate hain."],
+["hw-give","ae","homework","Give homework or an assignment","Homework / assignment dena","homework assignment give class student teacher task dena set",
+"Open <b>Homework & Assignments</b>.¦Tap <b>+ Give homework / assignment</b>.¦Choose the class and students, add the subject and details, then save.",
+"<b>Homework & Assignments</b> kholen.¦<b>+ Give homework / assignment</b> dabayen.¦Class aur students chunein, subject aur details likhein, phir save karein.","",""],
+["hw-view","ps","phw","See homework","Homework dekhna","homework assignment view see check kahan dekhun today my",
+"Open <b>Homework</b>.¦Filter by month and year if needed.¦Your homework and assignments are listed there.",
+"<b>Homework</b> kholen.¦Zaroorat ho to month aur year se filter karein.¦Aap ka homework aur assignments wahan likhe hote hain.","",""],
+["tt-manage","ae","timetable","Create or change the timetable","Timetable banana ya badalna","timetable create edit change add period class teacher substitute timing send banana schedule",
+"Open <b>Timetable</b> and choose the class.¦Tap <b>+ Add period</b> and set the day, subject and teacher.¦Use <b>Period timings</b> to set the period times.¦Tap <b>Send timetable</b> to share it. Switch between <b>Day</b> and <b>Week</b> view.",
+"<b>Timetable</b> kholen aur class chunein.¦<b>+ Add period</b> dabayen aur din, subject aur teacher set karein.¦<b>Period timings</b> mein periods ka waqt set karein.¦<b>Send timetable</b> se share karein. <b>Day</b> aur <b>Week</b> view badal sakte hain.","",""],
+["tt-view","eps","mytt|ptt|timetable","See the timetable","Timetable dekhna","timetable view see check schedule today week class period dekhna my",
+"Open the <b>Timetable</b> app.¦Switch between <b>Day</b> and <b>Week</b>, and use <b>‹ Prev</b> / <b>Next ›</b> to change the week.",
+"<b>Timetable</b> app kholen.¦<b>Day</b> aur <b>Week</b> view badlein, aur <b>‹ Prev</b> / <b>Next ›</b> se hafta badlein.","",""],
+["ds-manage","ae","datesheet","Create an exam datesheet or lesson scheme","Datesheet / lesson scheme banana","datesheet exam date schedule create new send copy scheme lesson syllabus banana",
+"Open <b>Datesheet & Scheme</b>.¦Tap <b>+ New datesheet</b>, choose the exam and class and add the papers.¦Tap <b>Send</b> to share it, or <b>Copy to other classes</b> to reuse it.¦Use the <b>Lesson Scheme</b> tab for the lesson plan.",
+"<b>Datesheet & Scheme</b> kholen.¦<b>+ New datesheet</b> dabayen, exam aur class chunein aur papers add karein.¦<b>Send</b> se share karein, ya <b>Copy to other classes</b> se doosri classes mein copy karein.¦Lesson plan ke liye <b>Lesson Scheme</b> tab use karein.","",""],
+["ds-view","eps","mydsh|pdsh","See the exam datesheet","Exam datesheet dekhna","datesheet exam date schedule view see lesson scheme paper kab",
+"Open <b>Datesheet & Scheme</b>.¦Use <b>Datesheet</b> for exam dates, or <b>Lesson Scheme</b> for the lesson plan.",
+"<b>Datesheet & Scheme</b> kholen.¦Exam dates ke liye <b>Datesheet</b>, lesson plan ke liye <b>Lesson Scheme</b> dekhein.","",""],
+["ann-send","ae","announce","Send an announcement","Announcement / notice bhejna","announcement notice send post new message update parents students elan",
+"Open <b>Announcements</b>.¦Tap <b>+ New announcement</b>.¦Write the notice, choose who should see it and send.",
+"<b>Announcements</b> kholen.¦<b>+ New announcement</b> dabayen.¦Notice likhein, chunein kis ko dikhana hai aur bhej dein.","",""],
+["ann-view","ps","announce","Read announcements","Announcements parhna","announcement notice read see view elan school message",
+"Open <b>Announcements</b>.¦New notices from the school are listed there.",
+"<b>Announcements</b> kholen.¦School ke naye notices wahan likhe hote hain.","",""],
+["cmp-send","p","complaints","Send a complaint to the school","School ko complaint bhejna","complaint send write new problem school shikayat",
+"Open <b>Complaints</b>.¦Tap <b>+ New complaint</b>.¦Write your complaint and send it. The school's reply appears in the same place.",
+"<b>Complaints</b> kholen.¦<b>+ New complaint</b> dabayen.¦Complaint likh kar bhej dein. School ka jawab usi jagah nazar ayega.","",""],
+["cmp-handle","ae","complaints","Reply to or resolve complaints","Complaints ka jawab dena / resolve karna","complaint reply resolve parent handle answer close shikayat",
+"Open <b>Complaints</b>.¦Open a complaint and write your reply to the parent.¦Mark it resolved when finished.",
+"<b>Complaints</b> kholen.¦Complaint kholen aur parent ko jawab likhein.¦Kaam mukammal ho to resolved mark karein.","",""],
+["rating-give","ae","rating","Give ratings and feedback","Ratings aur feedback dena","rating feedback give class student behaviour study update rank teacher",
+"Open <b>Ratings & Feedback</b>.¦Pick the class and date.¦Give the star ratings, write short feedback and tap <b>Update rating</b>.",
+"<b>Ratings & Feedback</b> kholen.¦Class aur date chunein.¦Star ratings dein, chhota feedback likhein aur <b>Update rating</b> dabayen.","",""],
+["rating-view","aps","rating|prate","See ratings and rankings","Ratings aur rankings dekhna","rating ranking performance progress feedback weekly monthly overall class best view",
+"Open <b>Performance</b> (admin: <b>Ratings & Rankings</b>).¦Choose <b>Weekly</b>, <b>Monthly</b> or <b>Overall</b> (admin: This week / This month / All time).¦Parents and students also see the weekly progress and teacher feedback there.",
+"<b>Performance</b> kholen (admin: <b>Ratings & Rankings</b>).¦<b>Weekly</b>, <b>Monthly</b> ya <b>Overall</b> chunein (admin: This week / This month / All time).¦Parents aur students wahan weekly progress aur teacher feedback bhi dekhte hain.","",""],
+["fin-view","ae","finance","See revenue, expenses and profit","Revenue, expenses aur profit dekhna","finance revenue expense profit loss income money report month fees class kharcha munafa",
+"Open <b>Finance</b>.¦Use the filters <b>All</b>, <b>Today</b>, <b>This month</b>, <b>Last month</b> or <b>This year</b>.¦You'll see revenue, expenses (including salaries), net profit or loss, and fees by class.¦To record an expense tap <b>Add expense</b>.",
+"<b>Finance</b> kholen.¦<b>All</b>, <b>Today</b>, <b>This month</b>, <b>Last month</b> ya <b>This year</b> filter use karein.¦Revenue, expenses (salaries samet), net profit ya loss aur class-wise fees nazar ayengi.¦Expense likhne ke liye <b>Add expense</b> dabayen.",
+"Only collected fees count as revenue.","Sirf wasool hui fees revenue mein shamil hoti hain."],
+["payroll","ae","payroll","Pay salaries and print salary slips","Salary dena aur salary slip nikalna","salary payroll pay slip staff teacher month tankhwa payment",
+"Open <b>Payroll</b> and pick the month.¦Tap <b>Pay</b> next to a person, or <b>Pay all pending</b> to pay everyone.¦Tap <b>Salary slip</b> to print a slip. <b>Show all months</b> opens the payment history.",
+"<b>Payroll</b> kholen aur mahina chunein.¦Kisi ke samne <b>Pay</b>, ya sab ke liye <b>Pay all pending</b> dabayen.¦Slip ke liye <b>Salary slip</b> dabayen. <b>Show all months</b> se payment history khulti hai.",
+"Salary amounts come from the salary structure set in Teachers & Staff.","Salary ki raqam Teachers & Staff mein set salary structure se aati hai."],
+["salary-view","e","me","See my salary and salary slip","Meri salary aur salary slip dekhna","salary slip my payments teacher tankhwa meri profile my",
+"Open <b>My Profile</b>.¦Look at <b>My salary payments</b>.¦Tap <b>Salary slip</b> to open a slip.",
+"<b>My Profile</b> kholen.¦<b>My salary payments</b> dekhein.¦Slip ke liye <b>Salary slip</b> dabayen.","",""],
+["weekly-report","ae","reports|me","Submit or review weekly reports","Weekly report submit / review karna","weekly report submit review teacher staff write review approve",
+"Teachers: open <b>My Profile</b> and tap <b>Submit weekly report</b> (or use <b>Staff Weekly Reports → Submit report</b>).¦Admin: open <b>Staff Weekly Reports</b>, filter by date, and tap <b>Review</b> on a report.",
+"Teachers: <b>My Profile</b> mein <b>Submit weekly report</b> dabayen (ya <b>Staff Weekly Reports → Submit report</b>).¦Admin: <b>Staff Weekly Reports</b> kholen, date se filter karein aur report par <b>Review</b> dabayen.","",""],
+["logins-manage","a","logins","Manage portal usernames and passwords","Portal ke usernames aur passwords sambhalna","login logins username password portal student parent teacher generate change set whatsapp send credentials",
+"Open <b>Portal Logins</b> and choose <b>Students</b>, <b>Parents</b> or <b>Teachers</b>.¦Tap <b>Generate for next 50</b> to create passwords in bulk, or edit a username or password in a card and tap <b>Save</b>.¦Tap <b>WhatsApp</b> to send the login to the parent or teacher, or <b>Copy</b> to copy it.¦Use <b>CSV</b>, <b>Print</b> or <b>Class sheet</b> to export. To change the admin password tap <b>Change</b> at the top.",
+"<b>Portal Logins</b> kholen aur <b>Students</b>, <b>Parents</b> ya <b>Teachers</b> chunein.¦Aik saath passwords banane ke liye <b>Generate for next 50</b> dabayen, ya card mein username/password badal kar <b>Save</b> dabayen.¦Login bhejne ke liye <b>WhatsApp</b>, copy karne ke liye <b>Copy</b> dabayen.¦Export ke liye <b>CSV</b>, <b>Print</b> ya <b>Class sheet</b> use karein. Admin password badalne ke liye upar <b>Change</b> dabayen.",
+"Student username = admission no; parent username = WhatsApp number.","Student ka username = admission no; parent ka username = WhatsApp number."],
+["setup-backup","a","setup","Back up or restore school data","School data ka backup / restore","backup restore data save safe copy export lost recover",
+"Open <b>Settings & Security</b> and find <b>Backup and restore</b>.¦Tap <b>Create backup</b> and keep the text safe.¦To restore, paste the backup text and tap <b>Restore from text</b>.",
+"<b>Settings & Security</b> mein <b>Backup and restore</b> kholen.¦<b>Create backup</b> dabayen aur text mehfooz rakhein.¦Restore ke liye backup text paste karke <b>Restore from text</b> dabayen.",
+"Make a backup regularly, especially before big changes.","Khaas tor par bari tabdeeli se pehle regular backup banayen."],
+["setup-brand","a","setup","Change school name, logo and colours","School ka naam, logo aur colours badalna","school profile branding logo colour color font name customize look change",
+"Open <b>Settings & Security</b>.¦Under <b>School look and branding</b> tap <b>Customize</b> to change colours, font and the school logo.¦Under <b>School profile</b> tap <b>Edit</b> to change school details.",
+"<b>Settings & Security</b> kholen.¦<b>School look and branding</b> mein <b>Customize</b> se colours, font aur school logo badlein.¦<b>School profile</b> mein <b>Edit</b> se school ki details badlein.","",""],
+["setup-password","a","setup","Change the admin password / security","Admin password badalna / security","admin password change security two factor protect safe badalna",
+"Open <b>Settings & Security</b> and go to <b>Security</b>.¦Tap <b>Change password</b> and enter the new password.¦You can also turn on <b>Require two-factor authentication at login</b>.",
+"<b>Settings & Security</b> kholen aur <b>Security</b> tak jayen.¦<b>Change password</b> dabayen aur naya password likhein.¦<b>Require two-factor authentication at login</b> bhi on kar sakte hain.","",""],
+["parent-preview","a","parents","Preview the Parent Portal","Parent Portal ka preview dekhna","parent portal preview see what parent sees view as",
+"Open <b>Parent Portal</b>.¦Use <b>Previewing parent portal as</b> to choose a parent.¦You will see their fees, results, timetable and announcements exactly as they do.",
+"<b>Parent Portal</b> kholen.¦<b>Previewing parent portal as</b> se kisi parent ko chunein.¦Aap ko un ki fees, results, timetable aur announcements bilkul waisay nazar ayengi jaise unhein.","",""],
+["dashboard","ae","dashboard","Understand the Dashboard","Dashboard ko samajhna","dashboard overview home summary school glance statistics revenue graph",
+"Open <b>Dashboard</b>.¦The top shows revenue, payments, expenses and pending fees. Use <b>Month</b>, <b>Single date</b> or <b>Date range</b> to change the period, and the class selector to focus on one class.¦Below you'll find students by class, recent payments, new students, fee status and the attendance graph.",
+"<b>Dashboard</b> kholen.¦Upar revenue, payments, expenses aur pending fees hoti hain. Period badalne ke liye <b>Month</b>, <b>Single date</b> ya <b>Date range</b>, aur aik class dekhne ke liye class selector use karein.¦Neeche class-wise students, recent payments, naye students, fee status aur attendance graph hota hai.","",""],
+["profile","e","me","Open my profile","Meri profile kholna","profile my teacher classes subjects assigned report welcome my",
+"Open <b>My Profile</b>.¦It shows your salary payments, weekly reports, attendance and the classes and subjects assigned to you.",
+"<b>My Profile</b> kholen.¦Wahan aap ki salary payments, weekly reports, attendance aur assigned classes aur subjects nazar aate hain.","",""],
+["help-center","aeps","hubs:help","Open the Help Center","Help Center kholna","help center support faq question contact assistance madad",
+"Open <b>Hubs → Help Center</b>.¦You'll find support contacts (WhatsApp, phone and email) and Frequently asked questions.",
+"<b>Hubs → Help Center</b> kholen.¦Wahan support contacts (WhatsApp, phone, email) aur aksar poochhay jane wale sawalat hain.","",""],
+["user-guide","aeps","hubs:guide","Open the User Guide","User Guide kholna","user guide tutorial learn getting started training manual",
+"Open <b>Hubs → User Guide</b>.¦It has short tutorials: Getting started, Collecting fees, Taking attendance, Exams and results, and Timetable.",
+"<b>Hubs → User Guide</b> kholen.¦Wahan chhote tutorials hain: Getting started, Collecting fees, Taking attendance, Exams and results aur Timetable.","",""],
+["mini-apps","aeps","hubs:apps","See all mini apps","Tamam mini apps dekhna","mini apps all list shortcuts modules features what apps available kitni show everything",
+"Open <b>Hubs → Mini Apps</b>.¦All the mini apps you can use are listed there as shortcuts.",
+"<b>Hubs → Mini Apps</b> kholen.¦Wahan aap ke tamam mini apps shortcuts ki surat mein hain.","",""],
+["privacy","aeps","hubs:sec","Security and privacy information","Security aur privacy ki maloomat","security privacy data protection safe policy",
+"Open <b>Hubs → Security & Privacy</b>.¦It explains role-based access, activity tracking, approval before publishing, and backups.",
+"<b>Hubs → Security & Privacy</b> kholen.¦Wahan role-based access, activity tracking, publish se pehle approval aur backups ki wazahat hai.","",""],
+["contact","aeps","wa:support","Contact ESMOS support","ESMOS support se rabta","contact support help call whatsapp email phone number human agent rabta",
+"Tap the button below to chat with ESMOS support on WhatsApp. You can also call +92 337 2489252 or email Info.esmos@gmail.com.",
+"Neeche button se ESMOS support se WhatsApp par baat karein. Aap +92 337 2489252 par call ya Info.esmos@gmail.com par email bhi kar sakte hain.","",""],
+/* ---------- troubleshooting ---------- */
+["p-login","aeps","","I can't sign in / I forgot my password","Login nahi ho raha / password bhool gaya","cant login sign in forgot password wrong username not working error problem access bhool nahi nahin",
+"Check the username: students use their <b>admission no</b> (like LS-1001), parents use the <b>WhatsApp number</b> given to the school, and teachers use the username the school gave them.¦Passwords are case-sensitive, so check capital letters.¦Still stuck? Ask the school admin to look you up in <b>Portal Logins</b> and set a new password.¦Admins who forgot their own password should contact ESMOS support.",
+"Username check karein: students ka <b>admission no</b> (jaise LS-1001), parents ka school ko diya hua <b>WhatsApp number</b>, aur teachers ka school ka diya hua username hota hai.¦Password mein capital/small letters ka farq hota hai, is liye dobara check karein.¦Phir bhi masla ho to school admin se kahein ke <b>Portal Logins</b> mein aap ka login dekh kar naya password set kar de.¦Agar admin apna password bhool jayen to ESMOS support se rabta karein.",
+"","" ],
+["p-result","aeps","","Results are not showing","Result nazar nahi aa raha","result not showing visible missing report card nahi dikh raha approval pending",
+"Results become visible only after the admin approves them.¦Teachers: in <b>Examinations & Results</b> make sure all marks are saved and tap <b>Send class to admin for approval</b>.¦Admin: open <b>Approvals</b>, check <b>Teacher-wise marks</b>, tap <b>View</b> and approve.¦Parents and students: ask the school if approval is complete.",
+"Results admin ke approve karne ke baad hi nazar aate hain.¦Teachers: <b>Examinations & Results</b> mein dekhein ke saare marks save hain aur <b>Send class to admin for approval</b> dabayen.¦Admin: <b>Approvals</b> kholen, <b>Teacher-wise marks</b> dekhein, <b>View</b> dabayen aur approve karein.¦Parents aur students school se pooch lein ke approval hua ya nahi.","",""],
+["p-paid","aeps","","Fee was paid but still shows pending","Fee jama hai magar pending dikh rahi hai","fee paid but pending showing still unpaid partial wrong status payment not recorded jama hui lekin",
+"A fee turns Paid only when the school <b>records</b> the payment.¦Admin or accountant: open <b>Fee Management</b>, find the student's record and tap <b>Collect</b> to record the payment. Check <b>History</b> to see what was recorded.¦If only part was recorded the status stays <b>Partial</b> until the rest is collected.¦Parents: show the receipt to the school so they can record it.",
+"Fee tab Paid hoti hai jab school payment <b>record</b> kar le.¦Admin ya accountant: <b>Fee Management</b> mein student ka record dhoondein aur <b>Collect</b> se payment record karein. <b>History</b> mein dekhein kya record hua hai.¦Agar sirf adhi raqam record hui ho to baqi raqam tak status <b>Partial</b> rehta hai.¦Parents: receipt school ko dikhayen taake wo record kar sakein.","",""],
+["p-wa","ae","whatsapp","WhatsApp messages are not reaching parents","Parents ko WhatsApp message nahi pohnch raha","whatsapp message not sent reached delivered parents queued failed number wrong nahi gaya",
+"Open <b>WhatsApp Automation</b> and check the log: <b>Queued</b> means waiting, <b>Sent</b> means done.¦Make sure the parent's number is in the right format (03xx xxxxxxx or 923xx xxxxxxx) in <b>Students</b>.¦Tap <b>Run reminders now</b> to send the waiting ones.¦If it still fails, contact ESMOS support.",
+"<b>WhatsApp Automation</b> kholen aur log dekhein: <b>Queued</b> yani intezar mein, <b>Sent</b> yani bhej diya.¦<b>Students</b> mein dekhein ke parent ka number sahi format (03xx xxxxxxx ya 923xx xxxxxxx) mein hai.¦Intezar wale messages bhejne ke liye <b>Run reminders now</b> dabayen.¦Phir bhi na jaye to ESMOS support se rabta karein.","",""],
+["p-access","aeps","","I can't see a mini app or feature","Mujhe koi mini app / feature nazar nahi aa raha","cant see find missing mini app feature menu option button access not visible permission nahi dikh raha hidden",
+"Each user sees only the mini apps allowed for their role. Look in the side menu or <b>Hubs → Mini Apps</b>.¦Teachers: ask the admin to give access in <b>Roles & Permissions → Module permissions</b> or <b>Individual teacher permissions</b>.¦Parents and students see only their own portal pages.¦Tell me what you want to do and I'll point you to the right place.",
+"Har user ko sirf apne role ke mini apps nazar aate hain. Side menu ya <b>Hubs → Mini Apps</b> dekhein.¦Teachers: admin se kahein ke <b>Roles & Permissions → Module permissions</b> ya <b>Individual teacher permissions</b> mein access de.¦Parents aur students ko sirf apne portal ke pages nazar aate hain.¦Mujhe batayen aap kya karna chahte hain, main sahi jagah bata dunga.","",""],
+["p-student-missing","ae","students","A student is missing from a class or attendance list","Student class ya attendance list mein nazar nahi aa raha","student missing not showing list class attendance wrong class inactive nahi dikh raha",
+"Open <b>Students</b> and search the student by name or roll no.¦Check that the student's <b>class</b> is correct and the status is <b>active</b>.¦Edit the class if it is wrong, then check <b>Attendance</b> again.",
+"<b>Students</b> kholen aur student ko naam ya roll no se search karein.¦Dekhein ke student ki <b>class</b> sahi hai aur status <b>active</b> hai.¦Class ghalat ho to edit karein, phir <b>Attendance</b> dobara dekhein.","",""],
+["p-revenue","ae","finance","Why pending fees are not counted as revenue","Pending fees revenue mein kyon shamil nahi","pending fees revenue not counted why finance collected income",
+"<b>Finance</b> counts only fees that have been <b>collected</b>.¦Fees that are due but unpaid stay under <b>Pending fees</b> until a payment is recorded.¦Record the payment in <b>Fee Management</b> and it will move into revenue.",
+"<b>Finance</b> sirf wo fees ginta hai jo <b>wasool</b> ho chuki hon.¦Jo fees due hain magar ada nahi hui wo payment record hone tak <b>Pending fees</b> mein rehti hain.¦<b>Fee Management</b> mein payment record karein, wo revenue mein aa jayegi.","",""],
+["p-page","aeps","","The page is slow, blank or looks broken","Page slow, khali ya kharab nazar aa raha hai","page slow blank white broken not loading error internet refresh stuck hang mobile layout screen",
+"Check your internet connection, then refresh the page.¦If the page looks old after an update, do a hard refresh or clear the browser cache for this site.¦Try another browser (Chrome or Edge works best).¦If the problem remains, contact ESMOS support and tell them which page and what you tapped.",
+"Internet check karein, phir page refresh karein.¦Update ke baad page purana nazar aaye to hard refresh karein ya is site ka browser cache saaf karein.¦Doosra browser (Chrome ya Edge behtar hain) try karein.¦Masla rahe to ESMOS support ko batayen ke kaun sa page tha aur aap ne kya dabaya.","",""]];
+var GLOSS=[
+["challan","A challan is the fee slip for a student: it lists the amount due and the due date. Create them in Fee Management.","Challan student ki fee slip hoti hai jis mein raqam aur due date likhi hoti hai. Ye Fee Management mein banti hai.","fees"],
+["defaulter","A defaulter is a student whose fee is overdue (not paid after the due date).","Defaulter wo student hai jis ki fee due date ke baad bhi ada nahi hui.","fees"],
+["unpaid","Pending fees are fees that are due but not yet recorded as paid. They are not counted as revenue until the payment is recorded.","Pending fees wo hain jo due hain magar abhi tak ada record nahi hui. Payment record hone tak ye revenue mein nahi ginti jatin.","finance"],
+["promote","Promote moves students to the next class at the end of a session. The order follows your class list in Settings & Security.","Promote session ke end par students ko agli class mein bhejta hai. Tarteeb Settings & Security ki class list se aati hai.","students"],
+["classteacher","The Class Teacher is the teacher in charge of a class. Set it in Teachers & Staff and view it in Roles & Permissions → Teacher assignment.","Class Teacher us class ka zimmedar teacher hota hai. Teachers & Staff mein set karein aur Roles & Permissions → Teacher assignment mein dekhein.","staff"],
+["datesheet","A datesheet is the exam schedule. Lesson Scheme is the lesson plan. Both are in Datesheet & Scheme.","Datesheet exam ka schedule hoti hai. Lesson Scheme parhai ka plan hota hai. Dono Datesheet & Scheme mein hain.","datesheet"],
+["approvals","Approvals is where the admin checks teachers' marks and report cards before students and parents can see them.","Approvals mein admin teachers ke marks aur report cards check karta hai, us ke baad students aur parents dekh sakte hain.","approvals"],
+["rollno","Roll no is the student's number inside the class. Admission no is the student's unique school number and is also the student's login username.","Roll no class ke andar student ka number hota hai. Admission no school ka unique number hai aur wahi student ka login username bhi hota hai.","students"],
+["admno","Admission no is the student's unique school number (like LS-1001). It is also the student's login username.","Admission no student ka school ka unique number (jaise LS-1001) hai. Wahi student ka login username bhi hota hai.","logins"],
+["session","A session is the school year (for example 2026-2027). Use Promote / New session in Students when it ends.","Session school ka saal hota hai (jaise 2026-2027). Khatam hone par Students mein Promote / New session use karein.","students"],
+["miniapp","A mini app is one section of ESMOS, like Attendance or Fee Management. Open them from the side menu or Hubs → Mini Apps.","Mini app ESMOS ka aik hissa hai, jaise Attendance ya Fee Management. Side menu ya Hubs → Mini Apps se kholein.","hubs:apps"],
+["hubs","Hubs gathers Mini Apps, Help Center, Security & Privacy, User Guide and About ESMOS in one place.","Hubs mein Mini Apps, Help Center, Security & Privacy, User Guide aur About ESMOS aik jagah hain.","hubs:apps"]];
+/* ---------- public website visitors ---------- */
+NAMES["site:features"]="Features";NAMES["site:how"]="How it works";NAMES["site:contact"]="Contact";NAMES["site:demo"]="Try live demo";NAMES["site:login"]="Login";
+var BTNL={"site:features":["See features","Features dekhein"],"site:how":["See how it works","Kaise kaam karta hai dekhein"],"site:contact":["Go to Contact","Contact par jayein"],"site:demo":["Try live demo","Live demo try karein"],"site:login":["Go to Login","Login par jayein"],"wa:setup":["Book your setup on WhatsApp","WhatsApp par setup book karein"],"wa:support":["Chat on WhatsApp","WhatsApp par baat karein"]};
+var VIS=[
+["v-what","v","site:features|site:demo","What is ESMOS?","ESMOS kya hai?","esmos what is about school management system software platform tell kya hai batao introduction overview",
+"ESMOS is one secure platform to run a whole school: admissions, fees, attendance, results, payroll and parent communication.¦It has four separate portals: Admin, Teacher, Parent and Student. Each person sees only their own data.¦It is already built. We set it up for your school on your own web link, so there is nothing for you to install.",
+"ESMOS aik secure platform hai jis se pura school chalaya ja sakta hai: admissions, fees, attendance, results, payroll aur parents se rabta.¦Is mein chaar alag portals hain: Admin, Teacher, Parent aur Student. Har shakhs ko sirf apna data nazar aata hai.¦Ye pehle se bana hua hai. Hum aap ke school ke liye aap ke apne web link par set up kar dete hain, aap ko kuch install nahi karna parta.","",""],
+["v-features","v","site:features|site:demo","ESMOS features","ESMOS ke features","features list modules what can do includes benefits kya kya hai kia kar sakta capabilities everything",
+"Students and admissions: admission forms, class lists and complete student records.¦Daily attendance: mark attendance in seconds and alert parents about absences.¦Fee challans and dues: monthly fees, fines, receipts and defaulter lists.¦Exams and results: enter marks, get grades and share results with parents.¦Class timetable, payroll and salary slips, WhatsApp reminders, finance reports, and 4 separate portals.",
+"Students aur admissions: admission forms, class lists aur mukammal student records.¦Daily attendance: chand seconds mein attendance aur absent hone par parents ko alert.¦Fee challans aur dues: mahana fees, fines, receipts aur defaulter lists.¦Exams aur results: marks, grades aur parents ke saath results share karna.¦Class timetable, payroll aur salary slips, WhatsApp reminders, finance reports aur 4 alag portals.","",""],
+["v-portals","v","site:demo|site:features","The four portals","Chaar portals","portal portals admin teacher employee parent student separate login access different who sees what",
+"<b>Admin portal</b>: full control of the school.¦<b>Teacher portal</b>: for teachers and staff.¦<b>Parent portal</b>: fees, attendance, results and timetable.¦<b>Student portal</b>: attendance, results and timetable.¦Each gets its own login and sees only their own data.",
+"<b>Admin portal</b>: school ka poora control.¦<b>Teacher portal</b>: teachers aur staff ke liye.¦<b>Parent portal</b>: fees, attendance, results aur timetable.¦<b>Student portal</b>: attendance, results aur timetable.¦Har aik ka apna login hota hai aur sirf apna data nazar aata hai.","",""],
+["v-demo","v","site:demo|wa:setup","Try the live demo","Live demo dekhna","demo live try test trial preview see example sample dekhna dikhao free",
+"Tap <b>Try live demo</b> on the home page.¦Choose a portal: Admin, Teachers, Parents or Students.¦Tap <b>Sign in</b>. The demo login details are already filled in for you.¦Explore freely: it is demo data, so nothing is real.",
+"Home page par <b>Try live demo</b> dabayen.¦Portal chunein: Admin, Teachers, Parents ya Students.¦<b>Sign in</b> dabayen. Demo ke login details pehle se bhare hote hain.¦Befikr ho kar dekhein: ye demo data hai, kuch asli nahi.","",""],
+["v-setup","v","site:how|wa:setup","How setup works","Setup kaise hota hai","setup start get started how works steps process join begin onboard install go live kaise shuru book",
+"<b>Contact us</b>: message us on WhatsApp or fill the setup form with your school name, number of students and what you need.¦<b>We set it up</b>: we load your school name, logo, classes, students and staff on your own web link.¦<b>Go live</b>: share the logins with teachers, parents and students. Attendance, fees and results start from day one.¦<b>Stay supported</b>: we handle updates, backups and support.",
+"<b>Rabta karein</b>: WhatsApp par message karein ya setup form bharein, school ka naam, students ki tadaad aur jo cheezein chahiye likhein.¦<b>Hum set up karte hain</b>: hum aap ke school ka naam, logo, classes, students aur staff aap ke apne web link par load kar dete hain.¦<b>Live ho jayen</b>: teachers, parents aur students ko logins share karein. Attendance, fees aur results pehle din se chalne lagte hain.¦<b>Support</b>: updates, backups aur support hum sambhalte hain.","",""],
+["v-price","v","wa:setup|site:contact","Price and monthly fee","Price aur mahana fee","price cost fee charges monthly pay payment package plan rate kitna paisa kharcha subscription charge quote",
+"ESMOS works on one simple monthly fee. Updates, backups and support are included.¦I don't have the exact amount here. Please message the team on WhatsApp with your school name and number of students and they will tell you.",
+"ESMOS aik simple mahana fee par chalta hai. Updates, backups aur support us mein shamil hain.¦Meray paas exact raqam yahan nahi hai. Apne school ka naam aur students ki tadaad likh kar team ko WhatsApp karein, wo bata denge.","",""],
+["v-install","v","site:how|site:demo","Do I need to install anything?","Kya kuch install karna parta hai?","install download app mobile computer browser web link apk device phone laptop need require",
+"No. ESMOS runs on your own web link, so there is nothing for you to install.¦You can open it in a browser on a phone or a computer.",
+"Nahi. ESMOS aap ke apne web link par chalta hai, is liye kuch install nahi karna parta.¦Aap isay phone ya computer ke browser mein khol sakte hain.","",""],
+["v-contact","v","wa:setup|site:contact","Contact the ESMOS team","ESMOS team se rabta","contact whatsapp call phone number email talk team support reach message rabta baat sales",
+"Message the team on WhatsApp at +92 337 2489252, or email Info.esmos@gmail.com.¦You can also use the setup form in the <b>Contact</b> section of the home page.",
+"Team ko WhatsApp par +92 337 2489252 par message karein, ya Info.esmos@gmail.com par email karein.¦Home page ke <b>Contact</b> section mein setup form bhi hai.","",""],
+["v-login","v","site:login|site:demo","How to log in","Login kaise karein","login log sign in account username password portal access enter how kaise karun parent student teacher admin forgot",
+"Tap <b>Login</b> at the top of the home page.¦Choose your portal and enter the username and password your school gave you.¦Students use their admission number, parents use the WhatsApp number given to the school, and teachers use the username given by the school.¦Forgot your password? Ask your school admin to set a new one.",
+"Home page ke upar <b>Login</b> dabayen.¦Apna portal chunein aur school ka diya hua username aur password likhein.¦Students admission number, parents school ko diya hua WhatsApp number, aur teachers school ka diya hua username use karte hain.¦Password bhool gaye? School admin se naya password set karwayen.","",""],
+["v-security","v","site:features|wa:support","Security and backups","Security aur backups","security secure safe backup data privacy protect cloud loss private safety mehfooz",
+"Every user signs in with their own login and sees only their own data.¦ESMOS includes secure cloud backup, and updates and backups are handled by us.",
+"Har user apne login se sign in karta hai aur sirf apna data dekhta hai.¦ESMOS mein secure cloud backup shamil hai, aur updates aur backups hum sambhalte hain.","",""],
+["v-ai","v","site:demo","Does ESMOS have an AI assistant?","Kya ESMOS mein AI assistant hai?","ai assistant chatbot bot guide voice smart artificial intelligence help urdu english speak",
+"Yes. The <b>ESMOS AI Guide</b> (me!) explains how to use every ESMOS mini app step by step and takes users to the right page.¦It understands English and Roman Urdu, and you can talk to it by voice. It is available in all four portals.",
+"Ji haan. <b>ESMOS AI Guide</b> (yani main!) ESMOS ke har mini app ko step-by-step samjhata hai aur sahi page tak pohnchata hai.¦Ye English aur Roman Urdu samajhta hai, aur aap isse bol kar bhi baat kar sakte hain. Ye chaaron portals mein maujood hai.","",""],
+["v-support","v","wa:support","Support and updates","Support aur updates","support help problem issue maintenance update updates stay supported assistance madad after",
+"After setup we handle updates, backups and support.¦Your school can get help on WhatsApp whenever it is needed.",
+"Setup ke baad updates, backups aur support hum sambhalte hain.¦Aap ka school jab bhi zaroorat ho WhatsApp par madad le sakta hai.","",""],
+["v-attendance","v","site:demo|site:features","Attendance in ESMOS","ESMOS mein attendance","attendance daily absent present alert parents mark absentee hazri",
+"Teachers mark attendance in seconds, and parents are alerted about absences.¦Parents and students can also see the attendance record in their portal.",
+"Teachers chand seconds mein attendance lagate hain, aur absent hone par parents ko alert jata hai.¦Parents aur students apne portal mein attendance record bhi dekh sakte hain.","",""],
+["v-fees","v","site:demo|site:features","Fees in ESMOS","ESMOS mein fees","fee fees challan dues receipt fine defaulter payment collect monthly overdue",
+"Monthly fees, fines, receipts and defaulter lists are all handled in ESMOS.¦Parents can see their challans in their portal.",
+"Mahana fees, fines, receipts aur defaulter lists sab ESMOS mein sambhalti hain.¦Parents apne portal mein apne challans dekh sakte hain.","",""],
+["v-results","v","site:demo|site:features","Exams and results in ESMOS","ESMOS mein exams aur results","exam exams result results marks grade report card position",
+"Teachers enter marks, grades are calculated, and results are shared with parents.¦Result cards are ready in one click.",
+"Teachers marks enter karte hain, grades khud nikal aate hain, aur results parents ke saath share ho jate hain.¦Result cards aik click mein tayyar hote hain.","",""],
+["v-payroll","v","site:demo|site:features","Payroll in ESMOS","ESMOS mein payroll","payroll salary salaries slip staff teacher tankhwa",
+"Staff salaries are managed in ESMOS and salary slips can be printed.",
+"Staff ki salaries ESMOS mein sambhalti hain aur salary slips print ho sakti hain.","",""],
+["v-whatsapp","v","site:demo|site:features","WhatsApp reminders","WhatsApp reminders","whatsapp reminder message alert notice send parents fee due absence receipt",
+"ESMOS sends fee due, absence and receipt messages to parents on WhatsApp in one tap.",
+"ESMOS fee due, absence aur receipt ke messages parents ko WhatsApp par aik tap mein bhej deta hai.","",""],
+["v-timetable","v","site:demo|site:features","Timetable in ESMOS","ESMOS mein timetable","timetable schedule class periods teacher week",
+"ESMOS has a weekly timetable for every class and every teacher.",
+"ESMOS mein har class aur har teacher ka haftawar timetable hota hai.","",""],
+["v-finance","v","site:demo|site:features","Finance reports in ESMOS","ESMOS mein finance reports","finance income expense expenses balance report profit revenue accounts",
+"Income, expenses and balances are shown at a glance in the finance reports.",
+"Finance reports mein income, expenses aur balances ek nazar mein nazar aate hain.","",""],
+["v-admissions","v","site:demo|site:features","Students and admissions in ESMOS","ESMOS mein students aur admissions","admission admissions students student records class lists forms enroll",
+"ESMOS covers admission forms, class lists and complete student records.",
+"ESMOS mein admission forms, class lists aur mukammal student records shamil hain.","",""],
+["v-gettingstarted","v","site:demo","Using ESMOS after sign in","Login ke baad ESMOS istemal karna","mark attendance enter marks collect fee generate challan add student teacher class timetable homework approve how use inside",
+"The detailed step-by-step guide for each task appears after you sign in: I'm available inside all four portals.¦To see it right now, tap <b>Try live demo</b>, sign in to the demo, and ask me again.",
+"Har kaam ki tafseeli step-by-step rehnumai login ke baad milti hai: main chaaron portals ke andar maujood hoon.¦Abhi dekhne ke liye <b>Try live demo</b> dabayen, demo mein sign in karein aur mujh se dobara poochhein.","",""]];
+TASKS=TASKS.concat(VIS);
+
+/* ===== ESMOS AI Guide: language understanding ===== */
+var CANON={
+attendance:"attendance attendence attandance attendnce atendance attendace attendanse hazri hazari haziri hazir present absent حاضری حاضر غیرحاضر",
+fee:"fee fees fess fes fis feis فیس فیسیں dues",
+challan:"challan chalan challaan chalaan challans chalans voucher vouchers چالان",
+payment:"payment payments pay paid jama jamaa jamaan collect collection collecting wasool wasooli wasul receive receiving cash پیمنٹ جمع",
+unpaid:"unpaid pending baqaya baqi baaqi defaulter defaulters due overdue outstanding باقی",
+receipt:"receipt receipts reciept recipt receit reciet rasid raseed rasheed",
+student:"student students stdent studnt talib talibilm bacha bachay bachon bache bachi bachey talba shagird طالب طلبہ بچہ بچے بچوں",
+teacher:"teacher teachers tecaher techer teachr ustad ustaad ustani muallim staff employee employees ٹیچر استاد اساتذہ",
+parent:"parent parents parant walid walida walidain guardian guardians gaurdian ammi abbu والدین",
+class:"class classes klass clas jamaat jamat jamaat section sections کلاس جماعت",
+result:"result results resut natija nateeja nataij marks grade grades نتیجہ",
+reportcard:"reportcard reportcards",
+timetable:"timetable timetables routine schedule time-table",
+homework:"homework hw home-work assignment assignments gharkakaam ہومورک",
+salary:"salary salaries tankhwa tankhah tankha payroll تنخواہ",
+slip:"slip slips",
+whatsapp:"whatsapp whatsap watsapp whtsapp wa واٹساپ",
+reminder:"reminder reminders remind yaad",
+message:"message messages msg sms alert alerts notification",
+announcement:"announcement announcements anouncement elan notice notices اعلان",
+complaint:"complaint complaints complain shikayat shikayaat shikayatein شکایت",
+admission:"admission admissions admision dakhila daakhila dakhle application applications applicant enroll enrollment enrolment داخلہ",
+expense:"expense expenses kharcha kharch akhrajat kharche",
+finance:"finance financial accounts accounting hisab",
+revenue:"revenue income profit munafa loss nuqsan",
+password:"password passwords passward paswrd pasword pass pwd pswd پاسورڈ",
+username:"username usernames userid user-id",
+login:"login logins log-in signin sign-in logon لاگ",
+forgot:"forgot forget forgotten bhool bhul bhoola bhoolgaya bhoolgayi bhulgaya",
+add:"add adding new create created naya nayi naye banana banani banao bana bnana bnao register insert dalna dalni dalo enter likhna likhni append banaon banaye banayen نیا",
+edit:"edit editing update updating change changing modify badal badalna badalni badlo badlein tabdeel tabdili theek correct fix amend",
+remove:"delete remove hatana hatani hatao hata khatam cancel mitana",
+print:"print printout prints",
+export:"export download csv excel pdf save",
+send:"send sending bhej bhejna bhejni bhejo bhejen share",
+mark:"mark marking lagana lagani lagao lgana lagaon lagaen lagayen lgani lagata lagate",
+view:"view see show check dikhao dikhana dekhna dekhni dekhen dekho dekh milega mil milta display open kholna kholni",
+give:"give dena deni dedo dein assign",
+approve:"approve approval approvals approved manzoor",
+reject:"reject rejected",
+promote:"promote promotion promoted",
+session:"session sessions",
+timing:"timing timings",
+exam:"exam exams examination examinations test tests paper papers imtihan امتحان",
+marks:"marks mark-sheet nambar",
+subject:"subject subjects mazmoon",
+datesheet:"datesheet datesheets",
+lesson:"lesson lessons scheme syllabus",
+rating:"rating ratings rank ranking rankings feedback performance progress",
+permission:"permission permissions access rights ijazat role roles restrict allow",
+classteacher:"classteacher classteachers incharge",
+backup:"backup backups restore recover recovery",
+logo:"logo branding colour color colours colors font theme",
+security:"security secure privacy private two-factor 2fa",
+help:"help support madad guide tutorial faq assistance",
+contact:"contact call phone email agent human rabta",
+app:"app apps miniapp miniapps module modules feature features",
+dashboard:"dashboard overview summary glance",
+not:"not no nahi nahin nhi nai cant cannot cant't couldnt wont",
+problem:"problem problems issue issues masla masle error errors galat ghalat wrong bug broken kharab fail failed",
+slow:"slow blank stuck hang hanged freeze frozen loading",
+missing:"missing gayab ghayab nazar-nahi",
+extra:"extra additional",
+security2:"security2",
+profile:"profile profiles",
+today:"today aaj",
+month:"month monthly mahina mahine mahana",
+year:"year yearly saal salana",
+week:"week weekly hafta haftawar",
+history:"history record records",
+discount:"discount concession",
+structure:"structure setup",
+list:"list lists",
+all:"all everyone everybody sab sabhi tamam saare sari saray",option:"option options button buttons",fine:"fine fines penalty late-fee latefee jurmana",
+my:"my mine mera meri mere apna apni apne own myself",
+roll:"roll rollno",
+}, STOP="kon sa si handle handles manage manages used use using uses a an the is are am was be to of in on at for from by with and or if so it its this that these those i me we our you your u ur can could would should do does did will shall may please plz pls want wants wanted need needs like how what which where when who why whom kya kaise kese kaisay kesay kahan kahaan kidhar kidher kab kyun kyon kaun konsa konsi kaunsa kaunsi kis ko ki ka ke se sy mein main me hai hain hy hu hun hoon ho hota hoti hote hogi hoga hongi ga gi ge karna karni karne karun karon kar kare karen karein karo karte karti kiya chahiye chahta chahti chahte chahiyen mujhe mujhy mjhe hum ham ap aap apka apki apke ye yeh wo woh is us un in par pe liye lie bhi hi to tou ek aur ya phir tha thi the raha rahi rahe sakta sakti sakte lekin magar kuch koi bohat bahut zara zaroor jaye jaaye jayega jana jaana jaen kahin yahan wahan abhi ab tak mai hamara hamari tumhara aap ke liye plus about tell say please batao batayen bataen bata batain btao btaen samjhao samjha samjhaen explain guide help-me ji sir madam bhai yar yaar aap-ka lagta lagti agar warna jab tab jo jis jin us-ka usko isko inko unko aisa aise waise kaisa kese-kar mein-se".split(" ");
+var STOPSET={};STOP.forEach(function(w){STOPSET[w]=1});
+var MAP={},VARS=[];
+Object.keys(CANON).forEach(function(c){CANON[c].split(" ").forEach(function(v){if(v){MAP[v]=c;VARS.push(v)}})});
+var PHRASES=[[/report\s*cards?/g,"reportcard"],[/class\s*teachers?/g,"classteacher"],[/class\s*ka\s*teacher/g,"classteacher"],[/time\s*tables?/g,"timetable"],[/date\s*sheets?/g,"datesheet"],[/mini\s*apps?/g,"miniapp"],[/whats\s*app/g,"whatsapp"],[/ghar\s*ka\s*kaam/g,"homework"],[/roll\s*(no|num|number)/g,"rollno"],[/admission\s*(no|num|number)/g,"admno"],[/two\s*factor/g,"security"],[/pay\s*roll/g,"salary"],[/user\s*name/g,"username"],[/pass\s*word/g,"password"],[/log\s*in/g,"login"],[/sign\s*in/g,"login"],[/help\s*center|help\s*centre/g,"help"],[/user\s*guide/g,"guide"],[/kaam\s+nahi\s+kar/g,"not working"],[/nazar\s+nahi/g,"missing"],[/nahi\s+(dikh|mil|aa|ho|chal|ja|khul|ban)/g,"not"],[/hazri/g,"attendance"],[/pending\s*fee/g,"unpaid fee"],[/single\s*mark/g,"marks"]];
+var URDUW={"حاضری":"attendance","فیس":"fee","چالان":"challan","طالب":"student","علم":"student","طلبہ":"student","بچے":"student","بچہ":"student","استاد":"teacher","ٹیچر":"teacher","والدین":"parent","نتیجہ":"result","کلاس":"class","جماعت":"class","ہوم":"homework","ورک":"homework","تنخواہ":"salary","اعلان":"announcement","شکایت":"complaint","داخلہ":"admission","پاسورڈ":"password","لاگ":"login","ان":"login","کیسے":"how","کہاں":"where","کیا":"what","نہیں":"not","ہے":"is","میں":"in","کو":"to","کا":"of","کی":"of","کے":"of","سے":"from","اور":"and","مجھے":"me","کرنا":"karna","کرنی":"karni","لگانی":"lagani","لگانا":"lagana","بنانا":"banana","بنانی":"banana","بھیجنا":"send","دیکھنا":"view","دیکھنی":"view","نیا":"new","نئی":"new","ٹائم":"time","ٹیبل":"table","امتحان":"exam","نمبر":"marks","رزلٹ":"result","اٹینڈنس":"attendance","فیسز":"fee","واٹساپ":"whatsapp","واٹس":"whats","ایپ":"app","پیمنٹ":"payment","جمع":"payment","باقی":"unpaid","وصول":"payment","کروں":"karun","کریں":"karein","دینا":"dena","دیں":"dein","بھیجیں":"send","لگائیں":"lagana","ہوں":"hoon","گا":"ga","ادا":"payment","پاس":"pass","ورڈ":"word","یوزر":"user","نیم":"name","بھول":"forgot","گیا":"gaya","گئی":"gayi","کب":"when","کون":"who","کونسا":"which","کوئی":"koi","ٹیچرز":"teacher","اسٹاف":"staff","مدد":"help","رابطہ":"contact","ڈیش":"dash","بورڈ":"board"};
+function lev(a,b,m){if(Math.abs(a.length-b.length)>m)return m+1;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var c=[i],mn=i;for(j=1;j<=b.length;j++){var v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));c[j]=v;if(v<mn)mn=v}if(mn>m)return m+1;p=c}return p[b.length]}
+function isUrduScript(s){return /[\u0600-\u06FF]/.test(s)}
+function norm(q){q=String(q||"").toLowerCase();q=q.replace(/[\u064B-\u065F\u0670]/g,"");q=q.replace(/[\u0600-\u06FF]+/g,function(w){return " "+(URDUW[w]||w)+" "});q=q.replace(/[_\-]/g," ").replace(/[^a-z0-9\u0600-\u06FF\s]/g," ");PHRASES.forEach(function(p){q=q.replace(p[0],p[1])});return q.replace(/\s+/g," ").trim()}
+function canon(t){if(MAP[t])return MAP[t];if(STOPSET[t])return"";if(t.length<4)return t;var m=t.length>=8?2:1,best=null,bd=9;for(var i=0;i<VARS.length;i++){var v=VARS[i];if(Math.abs(v.length-t.length)>m||v.length<4)continue;var d=lev(t,v,m);if(d<bd){bd=d;best=v;if(d==0)break}}return best&&bd<=m?MAP[best]:t}
+function toks(q){var out=[],seen={};norm(q).split(" ").forEach(function(w){if(!w)return;var c=STOPSET[w]?"":canon(w);if(c&&!seen[c]){seen[c]=1;out.push(c)}});return out}
+/* ---------- index ---------- */
+var ROLEMAP={a:"admin",e:"employee",p:"parent",s:"student",v:"visitor"};
+var IDX=TASKS.map(function(t){var r={};t[2].split(",").forEach(function(x){var p=x.split(":");if(p.length==2)r[p[0]]=p[1];else r["*"]=x});var roles=[];t[1].split("").forEach(function(c){roles.push(ROLEMAP[c])});var set={},tit={};toks(t[5]).forEach(function(w){set[w]=1});toks(t[3]+" "+t[4]).forEach(function(w){set[w]=1;tit[w]=1});return{id:t[0],roles:roles,routes:t[2],tEn:t[3],tUr:t[4],kw:set,tit:tit,sEn:t[6].split("¦"),sUr:t[7].split("¦"),tipEn:t[8],tipUr:t[9],prob:t[0].indexOf("p-")==0}});
+var DF={};IDX.forEach(function(t){Object.keys(t.kw).forEach(function(w){DF[w]=(DF[w]||0)+1})});
+function idf(w){return 1+Math.log((IDX.length+1)/((DF[w]||0)+1))}
+var GL=GLOSS.map(function(g){return{k:canon(g[0])||g[0],en:g[1],ur:g[2],r:g[3],raw:g[0]}});
+/* ---------- environment ---------- */
+function roleRoutes(role,avail){return avail}
+function pickRoute(t,env){var spec=t.routes,r=null;if(spec.indexOf(":")>-1&&spec.indexOf("|")<0&&spec.indexOf(",")<0&&spec.indexOf("hubs:")==0)spec=spec;
+var parts=spec.split("|");for(var i=0;i<parts.length;i++){var p=parts[i];if(!p)continue;if(p.indexOf("site:")==0||p.indexOf("wa:")==0){return p}if(p.indexOf("hubs:")==0||p.indexOf("wa:")==0){if(p.indexOf("hubs:")==0&&!env.hubs)continue;return p}if(env.routes[p])return p}return null}
+function routeLabel(r,env){return env.routes[r]||NAMES[r]||r}
+function btnLabel(r,env,lang){if(BTNL[r])return BTNL[r][lang=="ur"?1:0];return(lang=="ur"?"Open ":"Open ")+routeLabel(r,env)}
+/* ---------- language ---------- */
+var RU=["kahan","kahaan","kaise","kese","kaisay","kesay","karun","karna","karni","karen","kare","karo","karein","hai","hain","mein","kya","nahi","nhi","mujhe","mujhy","chahiye","chahye","dikhao","batao","bataen","batayen","kidhar","lagani","lagana","banani","banana","aur","liye","abhi","sakta","sakti","sakte","aap","apka","apki","yeh","woh","milega","dekhna","dekhni","bhejna","wala","wali","hoga","hota","hoti","ko","ki","ka","ke","se","par","pe","bhi","kyun","kyon","kon","konsa","tha","gaya","gayi","raha","rahi","mera","meri","mere","hum","ho","jata","jati","dena","deni","lena","leni","badalna","bhool","baat","masla","theek","wasool","jama","dikh","krni","krna","gaya","hoon"];
+var RUSET={};RU.forEach(function(w){RUSET[w]=1});
+function detectLang(q){if(isUrduScript(q))return"ur";var w=String(q).toLowerCase().replace(/[^a-z\s]/g," ").split(/\s+/),n=0,strong=0;w.forEach(function(x){if(RUSET[x]){n++;if(["kahan","kaise","kese","karun","karna","karni","mujhe","hai","hain","mein","nahi","chahiye","kya","lagani","banana","dekhna","bhejna","milega","batao","kidhar","wala","wali","hoga","masla","dikh","raha","rahi","krni","krna","bhool","gaya","mera","meri","mere","apni","apna"].indexOf(x)>-1)strong++}});return(strong>=1||n>=2)?"ur":"en"}
+/* ---------- answering ---------- */
+var GREET=/^(assalam|asalam|salam|slam|aoa|a\.o\.a|hello|hi|hey|hy|hii|helo|namaste|good (morning|afternoon|evening)|subah bakhair)/;
+var THANKS=/(shukr|shukriya|thanks|thank you|thankyou|thnx|jazak|meherbani|mehrbani|great|perfect|awesome|zabardast|acha laga|theek hai shukriya)/;
+var BYE=/^(bye|goodbye|allah hafiz|khuda hafiz|ok bye|bye bye)/;
+var WHO=/(who are you|what are you|what can you do|tum kaun|ap kaun|aap kaun|tumhara naam|aap ka naam|your name|kya kar sakte|kya kr sakte|what do you do)/;
+var WHICH=/(which|konsa|kaunsa|konsi|kaunsi|kis|kon sa|kon si|kaun sa|kaun si|kahan se|kis app|which app|konse|kaunse)/;
+var MORE=/^(more|aur|aur batao|mazeed|next|phir|then|aage|uske baad|what next|iske baad|detail|details|tafseel)/;
+function answerQ(q,env,ctx){
+ ctx=ctx||{};var raw=String(q||"").trim(),n=norm(raw),lang=env.lang&&env.lang!="auto"?env.lang:detectLang(raw);
+ if(env.lang=="auto"||!env.lang){if(n.split(" ").length<3&&detectLang(raw)=="en"&&ctx.lang)lang=ctx.lang}
+ var T=function(en,ur){return lang=="ur"?ur:en};
+ var out={lang:lang,btns:[],chips:[],html:"",speak:""};
+ if(!n){out.html=T("Please type or say your question.","Apna sawal likhein ya bolein.");out.speak=out.html;return out}
+ if(GREET.test(n)&&n.split(" ").length<=4){var nm=env.name?(" "+env.name):"";out.html=env.role=="visitor"?T("Hello! I'm the ESMOS AI Guide. Ask me about ESMOS: features, live demo, setup, login or contact, in English or Roman Urdu.","Assalam o Alaikum! Main ESMOS AI Guide hoon. ESMOS ke baare mein poochhein: features, live demo, setup, login ya rabta, English ya Roman Urdu mein."):T("Hello"+nm+"! I'm the ESMOS AI Guide. Ask me how to do anything in ESMOS, in English or Roman Urdu.","Assalam o Alaikum"+nm+"! Main ESMOS AI Guide hoon. ESMOS mein koi bhi kaam kaise karna hai, English ya Roman Urdu mein poochh sakte hain.");out.chips=starters(env,lang);out.speak=strip(out.html);return out}
+ if(BYE.test(n)){out.html=T("Goodbye! I'm here whenever you need help.","Allah Hafiz! Jab bhi madad chahiye main yahin hoon.");out.speak=out.html;return out}
+ if(THANKS.test(n)&&n.split(" ").length<=6){out.html=T("You're welcome! Anything else I can help with?","Khushi hui! Kya main kisi aur kaam mein madad kar sakta hoon?");out.chips=starters(env,lang);out.speak=out.html;return out}
+ if(WHO.test(n)&&env.role=="visitor"){out.html=T("I'm the <b>ESMOS AI Guide</b>. I can tell you what ESMOS is, show its features, help you try the live demo and explain how setup works. You can type or speak, in English or Roman Urdu.","Main <b>ESMOS AI Guide</b> hoon. Main bata sakta hoon ESMOS kya hai, iske features dikha sakta hoon, live demo mein madad kar sakta hoon aur setup ka tareeqa samjha sakta hoon. Aap likh kar ya bol kar, English ya Roman Urdu mein poochh sakte hain.");out.chips=starters(env,lang);out.speak=strip(out.html);return out}
+ if(WHO.test(n)){out.html=T("I'm the <b>ESMOS AI Guide</b>, your personal guide for this software. I know every mini app in the <b>"+env.portal+"</b>, and I can explain where to click, step by step, then take you there. You can type or speak, in English or Roman Urdu.","Main <b>ESMOS AI Guide</b> hoon, is software mein aap ka personal guide. Mujhe <b>"+env.portal+"</b> ke har mini app ki maloomat hai. Main step-by-step bata sakta hoon kahan dabana hai, aur wahan tak pohncha bhi sakta hoon. Aap likh kar ya bol kar, English ya Roman Urdu mein poochh sakte hain.");out.chips=starters(env,lang);out.speak=strip(out.html);return out}
+ var Q=toks(raw);
+ if(MORE.test(n)&&ctx.last){var lt=byId(ctx.last);if(lt)return detail(lt,env,lang,true)}
+ /* glossary: "what is X" */
+ var asksDef=/(what is|what are|what does|meaning|matlab|kya hota|kya hai|kya hoti|define|ka matlab|se kya murad|ye kya|yeh kya)/.test(n);
+ if(asksDef){for(var gi=0;gi<GL.length;gi++){if(Q.indexOf(GL[gi].k)>-1||n.indexOf(GL[gi].raw)>-1){var g=GL[gi];out.html=T(g.en,g.ur);out.speak=strip(out.html);var rt=g.r;if(rt.indexOf("hubs:")==0&&env.hubs)out.btns.push({t:routeLabel(rt,env),r:rt});else if(env.routes[rt])out.btns.push({t:routeLabel(rt,env),r:rt});return out}}}
+ if(Q.indexOf("esmos")>-1){var Q0=Q.filter(function(w){return w!="esmos"});if(!Q0.length){if(env.role=="visitor"){var vw=detail(byId("v-what"),env,lang,false);vw.topic="v-what";vw.lang=lang;return vw}out.html=T("ESMOS is the school management system you are using. Ask me how to do anything in it.","ESMOS wo school management system hai jo aap istemal kar rahe hain. Is mein koi bhi kaam kaise karna hai, mujh se poochhein.");out.chips=starters(env,lang);out.speak=strip(out.html);return out}Q=Q0}
+ var whichQ=WHICH.test(n)&&/(app|miniapp|module)/.test(n);if(whichQ){var Qf=Q.filter(function(w){return w!="app"});if(Qf.length)Q=Qf}
+ var sc=score(Q,env);
+ /* follow-up using last topic */
+ if((!sc.length||sc[0].s<2.4)&&ctx.last){var lt2=byId(ctx.last);if(lt2){var Q2=Q.concat(Object.keys(lt2.kw).slice(0,6));var sc2=score(Q2,env);if(sc2.length&&sc2[0].s>=2.6&&sc2[0].t.id!=ctx.last)sc=sc2}}
+ if(!sc.length||sc[0].s<2.2||sc[0].cov<0.3){return fallback(Q,sc,env,lang,out)}
+ var best=sc[0],t=best.t;var scA=sc.filter(function(x){return x.t.roles.indexOf(env.role)>-1});if(scA.length&&t.roles.indexOf(env.role)<0&&scA[0].s>=best.s*0.62&&scA[0].cov>=0.3){sc=scA;best=sc[0];t=best.t}
+ var which=WHICH.test(n)&&/(app|miniapp|module|section|jagah|kahan|konsi|kaunsi|konsa|kaunsa|kis)/.test(n)&&/(app|miniapp|module)/.test(n+" "+Q.join(" "));
+ var role=env.role;
+ if(t.roles.indexOf(role)<0){ /* not for this portal */
+  if(role=="visitor"){out.html=T("That is done inside ESMOS after you sign in. You can try it in the live demo, and once you are signed in I can guide you step by step.","Ye kaam ESMOS ke andar login ke baad hota hai. Aap live demo mein dekh sakte hain, aur login ke baad main step-by-step rehnumai kar dunga.");out.btns=[{t:T("Try live demo","Live demo try karein"),r:"site:demo"}];out.chips=starters(env,lang);out.speak=strip(out.html);return out}
+  var alt=null;for(var i=0;i<sc.length;i++){if(sc[i].t.roles.indexOf(role)>-1&&sc[i].s>=best.s*0.28){alt=sc[i].t;break}}
+  out.html=T("That is done by the school admin or staff, so it is not available in the <b>"+env.portal+"</b>.","Ye kaam school admin ya staff karta hai, is liye <b>"+env.portal+"</b> mein available nahi hai.");
+  if(alt){var d=detail(alt,env,lang,false);out.html+="<br><br>"+T("Here is what you can do instead:","Aap ye kar sakte hain:")+"<br><br>"+d.html;out.btns=d.btns;out.chips=d.chips;out.speak=strip(out.html);out.topic=alt.id;return out}
+  out.html+=" "+T("If you need this, please ask your school.","Zaroorat ho to apne school se rabta karein.");out.chips=starters(env,lang);out.speak=strip(out.html);return out}
+ var rt2=pickRoute(t,env);
+ if(!rt2&&!t.prob&&t.routes){ /* role has the task but the app isn't available */
+  out.html=T("Your account doesn't have access to <b>"+appName(t,env)+"</b>. Please ask the school admin to enable it in <b>Roles & Permissions</b>.","Aap ke account ko <b>"+appName(t,env)+"</b> ka access nahi hai. School admin se kahein ke <b>Roles & Permissions</b> mein enable kar de.");out.chips=starters(env,lang);out.speak=strip(out.html);return out}
+ var d2=detail(t,env,lang,false,which);
+ /* related chips */
+ var rel=[];for(var k=1;k<sc.length&&rel.length<2;k++){if(sc[k].t.id!=t.id&&sc[k].t.roles.indexOf(role)>-1&&sc[k].s>=best.s*0.62)rel.push(sc[k].t)}
+ rel.forEach(function(x){d2.chips.push(lang=="ur"?x.tUr:x.tEn)});
+ d2.topic=t.id;d2.lang=lang;return d2}
+function byId(id){for(var i=0;i<IDX.length;i++)if(IDX[i].id==id)return IDX[i];return null}
+function appName(t,env){var r=pickRoute(t,env);if(r)return routeLabel(r,env);var p=t.routes.split("|")[0];return NAMES[p]||p}
+function score(Q,env){var res=[];if(!Q.length)return res;var tot=0;Q.forEach(function(w){tot+=idf(w)});IDX.forEach(function(t){var s=0,m=0;Q.forEach(function(w){if(t.kw[w]){s+=idf(w)*(t.tit[w]?1.25:1);m++}});if(!m)return;var cov=0;Q.forEach(function(w){if(t.kw[w])cov+=idf(w)});cov=cov/tot;var sc=s+cov*3+0.8*(m/Object.keys(t.kw).length);if(t.roles.indexOf(env.role)>-1)sc+=0.8;if(t.prob&&Q.indexOf("not")<0&&Q.indexOf("problem")<0&&Q.indexOf("forgot")<0&&Q.indexOf("missing")<0&&Q.indexOf("slow")<0)sc-=1.5;res.push({t:t,s:sc,cov:cov})});res.sort(function(a,b){return b.s-a.s});return res}
+function detail(t,env,lang,more,which){
+ var T=function(en,ur){return lang=="ur"?ur:en},out={lang:lang,btns:[],chips:[],html:"",speak:"",topic:t.id},rt=pickRoute(t,env),nm=appName(t,env);
+ var title=lang=="ur"?t.tUr:t.tEn,steps=lang=="ur"?t.sUr:t.sEn,tip=lang=="ur"?t.tipUr:t.tipEn,html="";
+ if(more){html+="<b>"+title+"</b><br>";if(tip)html+=T("Tip: ","Tip: ")+tip+"<br>";var ap=APPD[(rt||"").replace("hubs:","")];if(ap)html+=ap[lang=="ur"?1:0]+"<br>";if(!tip&&!ap)html+=T("That's everything for this topic. Ask me anything else.","Is topic ke liye bas itna hi. Kuch aur poochhna ho to batayen.");}
+ else{
+  if(which&&rt&&APPD[rt]){out.html=T("Use the <b>"+nm+"</b> mini app. "+APPD[rt][0],"<b>"+nm+"</b> mini app use karein. "+APPD[rt][1]);out.speak=strip(out.html);out.btns.push({t:T("Open ","Open ")+nm,r:rt});out.chips.push(title);return out}
+  else if(rt&&rt.indexOf("wa:")<0&&rt.indexOf("site:")<0&&!t.prob){html+="<b>"+title+"</b><br>"+T("Open the <b>"+nm+"</b> mini app.","<b>"+nm+"</b> mini app kholen.")+"<br>"}
+  else html+="<b>"+title+"</b><br>";
+  if(steps.length>1||t.prob){html+="<ol>"+steps.map(function(s){return"<li>"+s+"</li>"}).join("")+"</ol>"}else html+="<p>"+steps[0]+"</p>";
+  if(tip)html+="<div class='eg-tip'>"+T("Tip: ","Tip: ")+tip+"</div>";
+ }
+ out.html=html;
+ out.speak=strip((more?"":title+". ")+(steps.length>1?steps.map(function(s,i){return T("Step ","Step ")+(i+1)+". "+s}).join(". "):steps[0])+(tip?". "+T("Tip: ","Tip: ")+tip:""));
+ if(more)out.speak=strip(html);
+ if(rt){if(rt=="wa:support")out.btns.push({t:T("Chat on WhatsApp","WhatsApp par baat karein"),r:rt});else out.btns.push({t:btnLabel(rt,env,lang),r:rt})}
+ var ex=t.routes.split("|");for(var i=0;i<ex.length;i++){var x=ex[i];if(x&&x!=rt&&out.btns.length<2&&((env.routes[x]&&x.indexOf(":")<0)||x.indexOf("site:")==0||x.indexOf("wa:")==0))out.btns.push({t:btnLabel(x,env,lang),r:x})}
+ if(t.id!="help-center"&&env.hubs&&!more&&!t.prob)out.chips.push("Help Center");
+ return out}
+function fallback(Q,sc,env,lang,out){
+ var T=function(en,ur){return lang=="ur"?ur:en};
+ var sug=[];sc.forEach(function(x){if(sug.length<3&&x.t.roles.indexOf(env.role)>-1)sug.push(x.t)});
+ if(sug.length){out.html=T("I'm not fully sure what you mean. Did you mean one of these?","Mujhe poori tarah samajh nahi aya. Kya aap in mein se kisi ke baare mein poochh rahe hain?");sug.forEach(function(t){out.chips.push(lang=="ur"?t.tUr:t.tEn)})}
+ else{out.html=T("I couldn't find that in ESMOS. Try asking in other words, for example <i>\"How do I mark attendance?\"</i>, or pick a topic below.","Ye mujhe ESMOS mein nahi mila. Doosre alfaz mein poochhein, jaise <i>\"Attendance kaise lagani hai?\"</i>, ya neeche se topic chunein.");out.chips=starters(env,lang)}
+ if(env.hubs)out.btns.push({t:T("Open Help Center","Help Center kholen"),r:"hubs:help"});if(env.role=="visitor")out.btns.push({t:T("Try live demo","Live demo try karein"),r:"site:demo"});
+ out.btns.push({t:T("Contact support","Support se rabta"),r:"wa:support"});out.speak=strip(out.html);return out}
+function starters(env,lang){var u=lang=="ur",L={visitor:[["What is ESMOS?","ESMOS kya hai?"],["Show me the features","Features dikhayen"],["How can I try the live demo?","Live demo kaise dekhun?"],["How does setup work?","Setup kaise hota hai?"],["How much does it cost?","Price kitni hai?"],["Contact the team","Team se rabta"]],admin:[["How do I mark attendance?","Attendance kaise lagani hai?"],["I want to collect a fee","Fee wasool karni hai"],["Add a new student","Naya student add karna hai"],["Make a teacher class teacher","Teacher ko class teacher banana hai"],["Where are portal logins?","Portal Logins kahan hain?"]],employee:[["Where do I mark attendance?","Attendance kahan se lagani hai?"],["How do I enter marks?","Marks kaise enter karun?"],["How do I give homework?","Homework kaise dun?"],["Show my timetable","Mera timetable dekhna hai"]],parent:[["Where is the fee challan?","Fee challan kahan milega?"],["Where can I see the result?","Result kahan milega?"],["See attendance","Attendance dekhni hai"],["See homework","Homework kahan dekhun?"]],student:[["See my homework","Homework kahan dekhun?"],["Show my timetable","Timetable dekhna hai"],["Where is my result?","Mera result kahan milega?"],["See my attendance","Meri attendance dekhni hai"]]};return(L[env.role]||L.visitor).map(function(x){return x[u?1:0]})}
+function strip(h){return String(h||"").replace(/<li>/g," ").replace(/<\/(li|p|div)>/g,". ").replace(/<br\s*\/?>/g,". ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"and").replace(/&/g,"and").replace(/→/g," then ").replace(/←/g," ").replace(/[‹›]/g," ").replace(/\s+/g," ").replace(/\.\s*\./g,".").trim()}
+
+/* ===== ESMOS AI Guide: interface and voice ===== */
+var PORTN={admin:"Admin Portal",employee:"Employee Portal",parent:"Parent Portal",student:"Student Portal"};
+function getSes(){var v=null;try{v=sessionStorage.getItem("ls_ses")||localStorage.getItem("ls_ses")}catch(e){}if(v){try{return JSON.parse(v)||{}}catch(e){}}return{}}
+function schoolOf(sb){try{var d=sb&&sb.querySelector(".lg div");if(!d)return"";var n=d.firstChild;return n&&n.nodeType==3?n.nodeValue.trim():""}catch(x){return""}}
+function env(){
+ var routes={},hubs=false,sb=D.getElementById("sb");
+ if(sb){var as=sb.querySelectorAll("nav a[href^='#']");for(var i=0;i<as.length;i++){var h=as[i].getAttribute("href").slice(1),lb=(as[i].textContent||"").replace(/\s+/g," ").trim();if(h=="hubs"){hubs=true;continue}if(h&&!routes[h])routes[h]=lb}}
+ var s=getSes(),role=s.role,app=D.querySelector(".app"),inApp=!!(sb&&Object.keys(routes).length&&app&&app.style.display!="none");
+ if(!inApp)return{role:"visitor",portal:"ESMOS website",name:"",routes:{},hubs:false,lang:P.lang,signedIn:false};
+ if(!role&&sb){var sm=sb.querySelector(".lg small"),tx=sm?sm.textContent:"";role=/admin/i.test(tx)?"admin":/employee/i.test(tx)?"employee":/parent/i.test(tx)?"parent":/student/i.test(tx)?"student":""}
+ return{role:role||"admin",portal:PORTN[role]||"ESMOS portal",name:(String(s.name||"").replace(/^(mr|mrs|ms|miss|dr|prof|sir|madam)\.?\s+/i,"").split(" ")[0])||"",routes:routes,hubs:hubs,lang:P.lang,signedIn:true,school:schoolOf(sb)}}
+/* ---------- prefs ---------- */
+var P={lang:"auto",vlang:"auto",speak:false,live:false};
+try{var sp=JSON.parse(localStorage.getItem("esmos_guide_p")||"{}");["lang","vlang"].forEach(function(k){if(sp[k])P[k]=sp[k]});if(typeof sp.speak=="boolean")P.speak=sp.speak}catch(e){}
+function savePrefs(){try{localStorage.setItem("esmos_guide_p",JSON.stringify({lang:P.lang,vlang:P.vlang,speak:P.speak}))}catch(e){}}
+/* ---------- state ---------- */
+var S={open:false,state:"idle",msgs:[],ctx:{},lastWasVoice:false,noSpeech:0},root,fab,panel,list,inp,stEl,stTxt,micB,liveB,spkB,stopB,rec=null,SR=W.SpeechRecognition||W.webkitSpeechRecognition,TTS=("speechSynthesis" in W)?W.speechSynthesis:null,voices=[],spoken=0;
+function $(s,r){return(r||D).querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var IC={spark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>',mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',send:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',vol:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',mute:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>',stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',replay:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',live:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0"/></svg>',go:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'};
+function roleLabel(e){return e.role=="visitor"?"ESMOS website · Ask me anything":e.portal+" · "+(e.name||"Guide")}
+var MASCOT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.8 12.3 7.9 17.4 10 12.3 12.1 10 17.2 7.7 12.1 2.6 10 7.7 7.9Z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M17.6 14.4 18.6 16.4 20.6 17.4 18.6 18.4 17.6 20.4 16.6 18.4 14.6 17.4 16.6 16.4Z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+/* ---------- build ---------- */
+function build(){
+ if(root)return;root=D.createElement("div");root.className="eg-root";
+ root.innerHTML='<button type="button" class="eg-fab" aria-label="Open ESMOS AI Guide" title="ESMOS AI Guide">'+IC.spark+'<span>AI Guide</span></button>'+
+ '<section class="eg-panel" role="dialog" aria-label="ESMOS AI Guide" aria-hidden="true">'+
+ '<header class="eg-h"><div class="eg-av eg-mas">'+MASCOT+'</div><div class="eg-ht"><b>ESMOS AI Guide</b><small class="eg-role"></small></div>'+
+ '<button type="button" class="eg-ib eg-gear" aria-label="Settings" title="Settings">'+IC.gear+'</button><button type="button" class="eg-ib eg-x" aria-label="Close">'+IC.x+'</button></header>'+
+ '<div class="eg-set" hidden><div class="eg-sr"><span>Reply language</span><div class="eg-seg" data-k="lang"><button type="button" data-v="auto">Auto</button><button type="button" data-v="en">English</button><button type="button" data-v="ur">Roman Urdu</button></div></div>'+
+ '<div class="eg-sr"><span>Voice input</span><div class="eg-seg" data-k="vlang"><button type="button" data-v="auto">Auto</button><button type="button" data-v="en-US">English</button><button type="button" data-v="ur-PK">اردو</button></div></div>'+
+ '<div class="eg-sr"><span>Read replies aloud</span><div class="eg-seg" data-k="speak"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div><p class="eg-sn"></p></div>'+
+ '<div class="eg-st" data-s="idle"><i class="eg-bars"><u></u><u></u><u></u><u></u><u></u></i><span class="eg-stt"></span><button type="button" class="eg-stop" hidden>'+IC.stop+'Stop</button></div>'+
+ '<div class="eg-list" aria-live="polite"></div>'+
+ '<footer class="eg-f"><div class="eg-in"><button type="button" class="eg-mic" aria-label="Speak" title="Speak">'+IC.mic+'</button><input type="text" class="eg-inp" placeholder="Ask anything about ESMOS..." aria-label="Your question" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"><button type="button" class="eg-send" aria-label="Send">'+IC.send+'</button></div>'+
+ '<div class="eg-fr"><button type="button" class="eg-live" title="Hands-free voice conversation">'+IC.live+'<span>Live voice chat</span></button><button type="button" class="eg-spk" title="Read replies aloud">'+IC.vol+'<span>Read aloud</span></button></div></footer></section>';
+ D.body.appendChild(root);
+ fab=$(".eg-fab",root);panel=$(".eg-panel",root);list=$(".eg-list",root);inp=$(".eg-inp",root);stEl=$(".eg-st",root);stTxt=$(".eg-stt",root);micB=$(".eg-mic",root);liveB=$(".eg-live",root);spkB=$(".eg-spk",root);stopB=$(".eg-stop",root);
+ fab.addEventListener("click",function(){toggle(true)});
+ $(".eg-x",root).addEventListener("click",function(){toggle(false)});
+ $(".eg-gear",root).addEventListener("click",function(){var s=$(".eg-set",root);s.hidden=!s.hidden});
+ $(".eg-send",root).addEventListener("click",function(){submit(false)});
+ inp.addEventListener("keydown",function(e){if(e.key=="Enter"&&!e.isComposing){e.preventDefault();submit(false)}});
+ micB.addEventListener("click",onMic);liveB.addEventListener("click",onLive);spkB.addEventListener("click",function(){P.speak=!P.speak;if(!P.speak)stopSpeak();savePrefs();syncUI()});
+ stopB.addEventListener("click",function(){stopSpeak();stopRec();if(P.live){P.live=false}setState("idle");syncUI()});
+ $(".eg-set",root).addEventListener("click",function(e){var b=e.target.closest("button[data-v]");if(!b)return;var k=b.parentNode.getAttribute("data-k"),v=b.getAttribute("data-v");if(k=="speak"){P.speak=v=="1";if(!P.speak)stopSpeak()}else P[k]=v;savePrefs();syncUI()});
+ list.addEventListener("click",function(e){var c=e.target.closest("[data-chip]");if(c){ask(c.getAttribute("data-chip"),false);return}var g=e.target.closest("[data-go]");if(g){goTo(g.getAttribute("data-go"));return}var r=e.target.closest("[data-replay]");if(r){var m=S.msgs[+r.getAttribute("data-replay")];if(m)speak(m.speak,m.lang,true)}});
+ D.addEventListener("keydown",function(e){if(e.key=="Escape"&&S.open)toggle(false)});
+ syncUI()}
+/* ---------- messages ---------- */
+function addMsg(m){try{var _e=env();if(_e.signedIn&&_e.school){var _b=esc(_e.school)+" AI";if(typeof m.html=="string")m.html=m.html.split("ESMOS AI Guide").join(_b);if(typeof m.speak=="string")m.speak=m.speak.split("ESMOS AI Guide").join(_e.school+" AI")}}catch(x){}S.msgs.push(m);if(S.msgs.length>60)S.msgs.shift();renderMsg(m,S.msgs.length-1);list.scrollTop=list.scrollHeight}
+function renderMsg(m,i){var d=D.createElement("div");d.className="eg-m eg-"+m.who;
+ if(m.who=="me"){d.innerHTML="<div class='eg-b'>"+(m.voice?"<i class='eg-vi'>"+IC.mic+"</i>":"")+esc(m.text)+"</div>"}
+ else{var h="<div class='eg-b'>"+m.html+"</div>";if(m.btns&&m.btns.length)h+="<div class='eg-bt'>"+m.btns.map(function(b){return"<button type='button' class='eg-go' data-go='"+esc(b.r)+"'>"+esc(b.t)+IC.go+"</button>"}).join("")+"</div>";if(m.speak)h+="<div class='eg-ac'><button type='button' class='eg-rp' data-replay='"+i+"' aria-label='Replay voice'>"+IC.replay+"<span>"+(m.lang=="ur"?"Dobara suno":"Replay")+"</span></button></div>";if(m.chips&&m.chips.length)h+="<div class='eg-cp'>"+m.chips.map(function(c){return"<button type='button' class='eg-chip' data-chip='"+esc(c)+"'>"+esc(c)+"</button>"}).join("")+"</div>";d.innerHTML=h}
+ list.appendChild(d)}
+function welcome(){var e=env(),nm=e.name?" "+esc(e.name):"";var lang=P.lang=="ur"?"ur":"en";
+ if(e.role=="visitor"){addMsg({who:"bot",html:lang=="ur"?"Assalam o Alaikum! Main <b>ESMOS AI Guide</b> hoon. ESMOS ke baare mein poochhein: features, live demo, setup, login ya rabta. Likh kar ya mic se bol kar poochh sakte hain, English ya Roman Urdu mein.":"Hello! I'm the <b>ESMOS AI Guide</b>. Ask me about ESMOS: features, the live demo, setup, login or how to contact the team. You can type, or tap the mic and speak, in English or Roman Urdu.",speak:"",lang:lang,chips:starters(e,lang)});return}
+ var html=lang=="ur"?"Assalam o Alaikum"+nm+"! Main <b>ESMOS AI Guide</b> hoon. Aap <b>"+e.portal+"</b> mein hain. Poochhein ke koi kaam kaise karna hai, main step-by-step bata kar wahan tak pohncha dunga. Likh kar ya mic se bol kar poochh sakte hain.":"Hello"+nm+"! I'm the <b>ESMOS AI Guide</b>. You're in the <b>"+e.portal+"</b>. Ask me how to do anything and I'll explain it step by step and take you there. You can type, or tap the mic and speak, in English or Roman Urdu.";
+ addMsg({who:"bot",html:html,speak:"",lang:lang,chips:starters(e,lang)})}
+/* ---------- ask ---------- */
+function submit(v){var t=inp.value.trim();if(!t)return;inp.value="";ask(t,v)}
+function ask(t,viaVoice){stopSpeak();S.lastWasVoice=!!viaVoice;addMsg({who:"me",text:t,voice:viaVoice});setState("thinking");
+ var e=env();setTimeout(function(){var r;try{r=answerQ(t,e,S.ctx)}catch(err){r={html:"Sorry, something went wrong. Please try again.",speak:"",lang:"en",btns:[],chips:[]}}
+  S.ctx.last=r.topic||S.ctx.last;S.ctx.lang=r.lang;addMsg({who:"bot",html:r.html,speak:r.speak,lang:r.lang,btns:r.btns,chips:r.chips});setState("idle");
+  if(r.speak&&(P.speak||P.live||viaVoice)&&TTS)speak(r.speak,r.lang,false);else afterSpeak()},320)}
+/* ---------- navigation ---------- */
+function goTo(r){
+ if(r.indexOf("wa:")==0){var msg=r=="wa:setup"?"Hello ESMOS, I want to set up ESMOS for my school.":"Hello ESMOS support, I need help.";W.open("https://wa.me/923372489252?text="+encodeURIComponent(msg),"_blank","noopener");return}
+ var mob=W.innerWidth<=760;
+ if(r.indexOf("site:")==0){var k0=r.slice(5);stopSpeak();stopRec();if(mob)toggle(false);setTimeout(function(){siteGo(k0)},mob?260:0);return}
+ if(r.indexOf("hubs:")==0){var k=r.slice(5);try{if(typeof W.HUBS_OPEN=="function")W.HUBS_OPEN(k)}catch(e){}if(location.hash!="#hubs")location.hash="#hubs";else W.dispatchEvent(new HashChangeEvent("hashchange"))}
+ else{if(location.hash=="#"+r)W.dispatchEvent(new HashChangeEvent("hashchange"));else location.hash="#"+r}
+ stopSpeak();stopRec();if(mob)toggle(false);try{W.scrollTo({top:0,behavior:"smooth"})}catch(e){}}
+function clickText(t,sel){var as=D.querySelectorAll(sel||"a,button");for(var i=0;i<as.length;i++){var x=(as[i].textContent||"").replace(/\s+/g," ").trim().toLowerCase();if(x==t&&as[i].offsetParent!==null&&!as[i].closest(".eg-root")){as[i].click();return true}}return false}
+function siteGo(k){var map={features:["p-features","features"],how:["p-how","how"],contact:["p-contact","contact"]};
+ if(map[k]){var el=D.getElementById(map[k][0])||D.getElementById(map[k][1]);if(el){try{el.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){el.scrollIntoView()}return}}
+ if(k=="demo"){if(!clickText("try live demo"))clickText("live demo");return}
+ if(k=="login"){if(!clickText("login")){location.hash="#signin"}return}}
+/* ---------- ask bar ---------- */
+var barEl=null,barT=null,sugI=0;
+function ensureBar(){if(barEl)return barEl;barEl=D.createElement("div");barEl.className="eg-askw";
+ barEl.innerHTML='<div class="eg-ask" role="button" tabindex="0" aria-label="Search or ask ESMOS AI"><span class="eg-mas">'+MASCOT+'</span><span class="eg-ask-t"><span class="eg-ask-a eg-on">Search or Ask <b>ESMOS AI</b></span><span class="eg-ask-a"></span></span><button type="button" class="eg-ask-m" aria-label="Ask by voice" title="Ask by voice">'+IC.mic+'</button></div>';
+ var a=barEl.firstChild;a.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".eg-ask-m"))return;toggle(true)});
+ a.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();toggle(true)}});
+ $(".eg-ask-m",barEl).addEventListener("click",function(e){e.stopPropagation();toggle(true);setTimeout(function(){if(S.state=="idle")onMic()},380)});
+ barT=setInterval(rotate,3400);return barEl}
+var BARS={visitor:["ESMOS kya hai?","Live demo kaise dekhun?","Setup kaise hota hai?","What are the features?"],admin:["Attendance kaise lagayen?","Fee kaise collect karun?","Naya student add karna hai","Class teacher banana hai","Portal logins kahan hain?"],employee:["Attendance kahan lagani hai?","Marks kaise enter karun?","Homework kaise dun?","Mera timetable dekhna hai"],parent:["Fee challan kahan milega?","Result kahan dekhun?","Attendance dekhni hai","Homework kahan hai?"],student:["Homework kahan dekhun?","Timetable dekhna hai","Mera result kahan hai?","Attendance dekhni hai"]};
+function rotate(){if(!barEl||!barEl.isConnected||D.hidden)return;var as=barEl.querySelectorAll(".eg-ask-a"),cur=barEl.querySelector(".eg-on"),nx=cur===as[0]?as[1]:as[0],e=env(),mix=BARS[e.role]||BARS.visitor;
+ sugI++;var base=sugI%2==0;nx.innerHTML=base?"Search or Ask <b>"+esc(brandOf(e))+"</b>":"<i>\u201C"+esc(mix[Math.floor(sugI/2)%mix.length])+"\u201D</i>";cur.classList.remove("eg-on");nx.classList.add("eg-on")}
+function brandOf(e){return e&&e.signedIn&&e.school?e.school+" AI":"ESMOS AI"}
+function applyBrand(e){var b=brandOf(e);try{if(barEl){var bs=barEl.querySelectorAll(".eg-ask-t b");for(var i=0;i<bs.length;i++)if(bs[i].textContent!==b)bs[i].textContent=b;var ak=barEl.querySelector(".eg-ask");if(ak)ak.setAttribute("aria-label","Search or ask "+b)}if(root){var hb=$(".eg-ht b",root);if(hb&&hb.textContent!==b){hb.textContent=b;hb.style.cssText="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"}var pn=$(".eg-panel",root);if(pn)pn.setAttribute("aria-label",b)}}catch(x){}}
+function mountBar(e){ensureBar();
+ if(e.role!="visitor"){var m=D.querySelector(".app main"),v=D.getElementById("v");if(m&&v){if(barEl.parentNode!==m||barEl.nextSibling!==v)m.insertBefore(barEl,v);barEl.classList.remove("eg-askv");barEl.style.display=""}else barEl.style.display="none"}
+ else{var pl=D.getElementById("pl"),land=pl&&!pl.hidden&&W.getComputedStyle(pl).display!="none";if(land){if(barEl.parentNode!==D.body)D.body.appendChild(barEl);barEl.classList.add("eg-askv");barEl.style.display=""}else barEl.style.display="none"}}
+var barHid=false;
+function fabVis(){if(!root)return;var vis=false;
+ if(barEl&&barEl.isConnected&&barEl.style.display!="none"){
+  if(!barEl.classList.contains("eg-askv")){var v=D.getElementById("v"),mob=W.innerWidth<=760;if(v&&mob){var st=v.scrollTop;if(!barHid&&st>90)barHid=true;else if(barHid&&st<30)barHid=false}else barHid=false}else barHid=false;
+  barEl.classList.toggle("eg-hide",barHid);
+  var r=barEl.getBoundingClientRect();vis=!barHid&&r.height>20&&r.bottom>10&&r.top<W.innerHeight-10}
+ root.classList.toggle("eg-fabshow",!vis)}
+/* ---------- open / close ---------- */
+function toggle(o){build();S.open=o;root.classList.toggle("eg-open",o);panel.setAttribute("aria-hidden",o?"false":"true");
+ if(o){var e=env();$(".eg-role",root).textContent=roleLabel(e);if(!S.msgs.length)welcome();setTimeout(function(){list.scrollTop=list.scrollHeight;if(W.innerWidth>760)inp.focus()},120)}
+ else{stopSpeak();stopRec();P.live=false;syncUI();setState("idle")}}
+/* ---------- voice: recognition ---------- */
+function recLang(){if(P.vlang!="auto")return P.vlang;return P.lang=="ur"?"ur-PK":"en-IN"}
+function onMic(){if(S.state=="listening"){stopRec();return}if(!SR){note("Voice input isn't supported in this browser. Please use Chrome or Edge, or type your question.");return}startRec()}
+function onLive(){if(!SR){note("Voice input isn't supported in this browser. Please use Chrome or Edge.");return}P.live=!P.live;S.noSpeech=0;syncUI();if(P.live){P.speak=true;savePrefs();startRec()}else{stopRec();stopSpeak();setState("idle")}}
+function startRec(){if(!SR)return;stopSpeak();try{if(rec){rec.onend=null;rec.abort()}}catch(e){}
+ var fin="",gotAny=false;rec=new SR();rec.lang=recLang();rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;var err="";
+ rec.onstart=function(){setState("listening");inp.placeholder="Listening..."};
+ rec.onresult=function(e){var itr="";for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else itr+=r[0].transcript}gotAny=true;inp.value=(fin+" "+itr).trim()};
+ rec.onerror=function(e){err=e.error||"error"};
+ rec.onend=function(){inp.placeholder="Ask anything about ESMOS...";var t=(fin||inp.value||"").trim();
+  if(t&&err!="not-allowed"){S.noSpeech=0;inp.value="";ask(t,true);return}
+  setState("idle");
+  if(err=="not-allowed"||err=="service-not-allowed"){P.live=false;syncUI();note("Microphone access is blocked. Allow the microphone for this site in your browser settings and try again.");return}
+  if(err=="network"){P.live=false;syncUI();note("Voice recognition needs an internet connection. Please type your question instead.");return}
+  if(P.live&&S.open){S.noSpeech++;if(S.noSpeech>=3){P.live=false;syncUI();note("I didn't hear anything, so I stopped listening. Tap the mic or Live voice chat to start again.")}else setTimeout(function(){if(P.live&&S.open&&S.state=="idle")startRec()},300)}};
+ try{rec.start()}catch(e){setState("idle")}}
+function stopRec(){try{if(rec){rec.onresult=null;rec.onerror=null;var r=rec;rec.onend=null;r.stop()}}catch(e){}rec=null;if(S.state=="listening")setState("idle");inp.placeholder="Ask anything about ESMOS..."}
+/* ---------- voice: speech ---------- */
+function loadVoices(){if(!TTS)return;voices=TTS.getVoices()||[]}
+function pickVoice(lang){var pri=lang=="ur"?["ur","hi","en-in","en"]:["en-in","en-us","en-gb","en"];for(var i=0;i<pri.length;i++){for(var j=0;j<voices.length;j++){if(voices[j].lang&&voices[j].lang.toLowerCase().indexOf(pri[i])==0)return voices[j]}}return null}
+function chunks(t){var o=[],parts=String(t).replace(/\s+/g," ").replace(/([.!?؟])\s+/g,"$1|").split("|"),cur="";parts.forEach(function(p){if((cur+" "+p).length>170&&cur){o.push(cur);cur=p}else cur=(cur+" "+p).trim()});if(cur)o.push(cur);return o}
+function speak(text,lang,force){if(!TTS||!text){afterSpeak();return}stopSpeak();stopRec();var vo=pickVoice(lang),cs=chunks(text),tok=++spoken;setState("speaking");
+ cs.forEach(function(c,i){var u=new SpeechSynthesisUtterance(c);if(vo){u.voice=vo;u.lang=vo.lang}else u.lang=lang=="ur"?"hi-IN":"en-US";u.rate=lang=="ur"?0.95:1;u.pitch=1;
+  if(i==cs.length-1){u.onend=function(){if(tok==spoken){setState("idle");afterSpeak()}};u.onerror=function(){if(tok==spoken){setState("idle");afterSpeak()}}}try{TTS.speak(u)}catch(x){if(tok==spoken){setState("idle")}}})}
+function stopSpeak(){spoken++;try{if(TTS){TTS.cancel()}}catch(e){}if(S.state=="speaking")setState("idle")}
+function afterSpeak(){if(P.live&&S.open&&SR&&S.state=="idle")setTimeout(function(){if(P.live&&S.open&&S.state=="idle")startRec()},350)}
+function note(t){addMsg({who:"bot",html:esc(t),speak:"",lang:"en",btns:[],chips:[]})}
+/* ---------- UI state ---------- */
+function setState(s){S.state=s;if(!stEl)return;stEl.setAttribute("data-s",s);var tx={idle:"",listening:"Listening... speak now",thinking:"Thinking...",speaking:"Speaking..."}[s];if(s=="idle"&&P.live)tx="Live voice chat is on";stTxt.textContent=tx;stEl.classList.toggle("eg-on",!!tx);stopB.hidden=!(s=="speaking"||s=="listening"||(s=="idle"&&P.live));micB.classList.toggle("eg-rec",s=="listening");panel.setAttribute("data-s",s)}
+function syncUI(){if(!root)return;liveB.classList.toggle("eg-act",P.live);spkB.classList.toggle("eg-act",P.speak);spkB.querySelector("svg").outerHTML=P.speak?IC.vol:IC.mute;
+ var sg=root.querySelectorAll(".eg-seg");for(var i=0;i<sg.length;i++){var k=sg[i].getAttribute("data-k"),cur=k=="speak"?(P.speak?"1":"0"):P[k];var bs=sg[i].querySelectorAll("button");for(var j=0;j<bs.length;j++)bs[j].classList.toggle("on",bs[j].getAttribute("data-v")==cur)}
+ var sn=$(".eg-sn",root);if(sn)sn.textContent=(SR?"":"Voice input is not supported in this browser. ")+(TTS?"":"Voice replies are not supported in this browser. ")+((SR&&TTS)?"Voice works best in Chrome or Edge. Allow the microphone when asked.":"");setState(S.state)}
+/* ---------- visibility ---------- */
+function tick(){var e=env(),mode=e.role=="visitor"?"visitor":e.role;
+ build();root.classList.add("eg-show");root.classList.toggle("eg-vis",mode=="visitor");
+ var pres=D.querySelectorAll(".eg-pre,.eg-prebar");for(var pi=0;pi<pres.length;pi++)pres[pi].parentNode.removeChild(pres[pi]);mountBar(e);applyBrand(e);fabVis();
+ if(S.mode!==mode){var had=S.mode;S.mode=mode;if(had){S.msgs=[];S.ctx={};if(list)list.innerHTML="";stopSpeak();stopRec();P.live=false;syncUI();if(S.open)welcome()}}
+ var rl=$(".eg-role",root);if(rl&&S.open)rl.textContent=roleLabel(e)}
+if(TTS){loadVoices();try{TTS.addEventListener("voiceschanged",loadVoices)}catch(e){TTS.onvoiceschanged=loadVoices}}
+setInterval(tick,700);setTimeout(tick,200);try{W.addEventListener("scroll",fabVis,{passive:true,capture:true});W.addEventListener("resize",fabVis)}catch(x){}
+W.ESMOS_GUIDE={answer:function(q,e,c){return answerQ(q,e,c)},env:env,names:NAMES,open:function(mic){build();toggle(true);if(mic)setTimeout(function(){if(S.state=="idle")onMic()},450)}};
+
+}catch(err){try{console.error('ESMOS Guide',err)}catch(x){}}})();
